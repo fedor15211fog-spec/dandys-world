@@ -74,51 +74,10 @@ document.addEventListener('click', function(e) {
   setTimeout(() => ripple.remove(), 600);
 });
 
-// ====== TOONS ======
-const toons = [
-  { name: "Dandy", emoji: "🌈", role: "Главный тун", desc: "Основатель и душа Гарденвью. Добродушный и весёлый, он всегда рад новым гостям. Но за его улыбкой скрывается куда больше, чем кажется на первый взгляд." },
-  { name: "Astro", emoji: "🌙", role: "Main Toon", desc: "Сонный и застенчивый астроном Гарденвью. Любит звёзды и космос, часто извиняется и старается никого не тревожить. Его тихий голос успокаивает даже в самые тёмные времена." },
-  { name: "Pebble", emoji: "🪨", role: "Main Toon", desc: "Быстрый и выносливый камешек. Отвлекает Twisted и прикрывает товарищей, а ещё обожает скорость и всегда готов прийти на помощь." },
-  { name: "Shelly", emoji: "🐚", role: "Main Toon", desc: "Изучает историю и древности Гарденвью. Любопытная и начитанная, она первой замечает странности и не боится задавать неудобные вопросы." },
-  { name: "Sprout", emoji: "🌱", role: "Main Toon", desc: "Заботливый росточек, который любит помогать другим. Спокойный и надёжный, он всегда оказывается рядом в нужный момент." },
-  { name: "Vee", emoji: "📺", role: "Main Toon", desc: "Звезда экрана и любимица публики. Уверена в себе и обожает внимание, но под яркой оболочкой прячет собственные страхи." },
-  { name: "Goob", emoji: "🧶", role: "Main Toon", desc: "Дружелюбный и немного неуклюжий. Обожает обниматься и очень привязан к друзьям, ради которых готов на всё." },
-  { name: "Boxten", emoji: "📦", role: "Common", desc: "Застенчивый и милый. Немного боится шума и старается держаться в тени, но в трудную минуту неожиданно становится смелым." },
-  { name: "Poppy", emoji: "🌸", role: "Common", desc: "Жизнерадостная и яркая. Любит веселиться и заряжать окружающих позитивом, даже когда вокруг всё мрачно." },
-  { name: "Blot", emoji: "🖤", role: "Common", desc: "Тихий и загадочный, предпочитает держаться в стороне. Отлично сливается с темнотой и умеет оставаться незамеченным." },
-  { name: "Brightney", emoji: "💡", role: "Common", desc: "Маленький источник света в коридорах Гарденвью. Яркая и смелая, она освещает путь другим и не боится темноты." },
-  { name: "Brusha", emoji: "🖌️", role: "Common", desc: "Творческая натура, которая любит рисовать. Немного рассеянная, зато очень добрая и всегда рада новым идеям." },
-  { name: "Connie", emoji: "🎀", role: "Common", desc: "Скромная и вежливая. Обожает красивые вещи и старается быть аккуратной во всём, что делает." },
-  { name: "Cosmo", emoji: "🍪", role: "Common", desc: "Весёлый и обаятельный. Любит угощать друзей и готов делиться последним, лишь бы всем было хорошо." },
-  { name: "Finn", emoji: "🎣", role: "Common", desc: "Спокойный и наблюдательный. Умеет терпеливо ждать и замечает то, что другие пропускают." },
-  { name: "Flutter", emoji: "🦋", role: "Common", desc: "Лёгкая и воздушная. Порхает по коридорам, любит цветы и солнечный свет, хотя в Гарденвью его не так много." },
-  { name: "Gigi", emoji: "🎲", role: "Common", desc: "Азартная и непредсказуемая. Любит игры и риск, а её решения порой удивляют даже её саму." },
-  { name: "Glisten", emoji: "🪞", role: "Common", desc: "Сияющая и уверенная в себе. Обожает быть в центре внимания и следит за тем, чтобы всегда выглядеть безупречно." },
-  { name: "Looey", emoji: "🎈", role: "Common", desc: "Лёгкий на подъём и очень дружелюбный. Умеет поднять настроение любому и редко унывает." },
-  { name: "Razzle & Dazzle", emoji: "🎭", role: "Common", desc: "Двое в одном. Вечно спорят, но при этом неразлучны, и вместе представляют собой гораздо большее, чем каждый по отдельности." },
-  { name: "Rodger", emoji: "🔍", role: "Common", desc: "Настоящий детектив Гарденвью. Умный и въедливый, он пытается разобраться в тайнах комплекса и не верит пустым словам." },
-  { name: "Scraps", emoji: "🧸", role: "Common", desc: "Самодельная и немного потрёпанная, но очень обаятельная. Любит мастерить и находить применение старым вещам." },
-  { name: "Shrimpo", emoji: "🦐", role: "Common", desc: "Маленький, но с характером. Часто ворчит и злится, хотя под этим скрывается ранимое сердце." },
-  { name: "Teagan", emoji: "☕", role: "Common", desc: "Воспитанная и спокойная. Любит чай и уютные беседы, умеет выслушать и дать мудрый совет." },
-  { name: "Tisha", emoji: "🧻", role: "Common", desc: "Аккуратная и заботливая. Следит за чистотой в Гарденвью и не выносит беспорядка." },
-  { name: "Toodles", emoji: "📖", role: "Common", desc: "Немного чудаковатая и очень умная. Обожает загадки и старые книги, а ещё любит учить других тому, что знает сама." },
-  { name: "Yatta", emoji: "✨", role: "Common", desc: "Энергичная и шумная. Обожает быть в центре событий и заражает всех своим энтузиазмом." },
-  { name: "Rudie", emoji: "🦌", role: "Event", desc: "Праздничный и добродушный. Появляется в Гарденвью в особые дни и приносит с собой немного волшебства." },
-  { name: "Ginger", emoji: "🍬", role: "Event", desc: "Сладкая и озорная. Любит угощения и праздники, а ещё обожает подшучивать над друзьями." },
-  { name: "Coal", emoji: "⚫", role: "Event", desc: "Тёмный и загадочный. Кажется суровым, но на самом деле не так прост, как хочет казаться." },
-  { name: "Bobette", emoji: "❄️", role: "Event", desc: "Холодная снаружи, но тёплая внутри. Любит зиму и снег, которые напоминают ей о доме." },
-  { name: "Eggson", emoji: "🥚", role: "Event", desc: "Маленький и хрупкий, но очень любопытный. Постоянно ищет приключения и попадает в забавные истории." },
-  { name: "Flyte", emoji: "🪁", role: "Event", desc: "Мечтательный и лёгкий. Любит смотреть на небо и верить, что однажды сможет взлететь по-настоящему." },
-  { name: "Cocoa", emoji: "🍫", role: "Event", desc: "Тёплая и уютная. Любит глинтвейн и посиделки у камина, а ещё обожает угощать гостей." },
-  { name: "Bassie", emoji: "🐟", role: "Event", desc: "Забавная и шустрая. Любит воду и рыбалку, а ещё умеет постоять за себя." },
-  { name: "Ribecca", emoji: "🧩", role: "Event", desc: "Немного странная и очень загадочная. Любит головоломки и всё, что требует размышлений." },
-  { name: "Soulvester", emoji: "👻", role: "Event", desc: "Призрачный и таинственный. Появляется в особые ночи и хранит секреты, которые лучше не тревожить." },
-  { name: "Eclipse", emoji: "🌑", role: "Event", desc: "Редкий и загадочный. Символизирует затмение и всё, что скрыто в тени." },
-  { name: "Gourdy", emoji: "🎃", role: "Event", desc: "Праздничный и немного жуткий. Любит осень и Хэллоуин, а ещё обожает пугать прохожих." },
-  { name: "Dyle", emoji: "🦎", role: "Lethal (OA-001)", desc: "Хозяин магазинчика Dyle's Store. Харизматичный и опасный торговец, который знает гораздо больше, чем говорит." },
-  { name: "Dessa", emoji: "🧪", role: "Lethal (OA-003)", desc: "Учёный (секретный персонаж) из закрытой лаборатории комплекса, проводящий опыты над ихором. Пытается понять природу Twisteds и найти способ их остановить." },
-  { name: "Dioda", emoji: "⚡", role: "Lethal (OA-002)", desc: "Механический тун-эксперимент, созданный для контроля ихора. Непредсказуем и опасен, но всё ещё хранит искру жизни внутри." }
-];
+// ====== HELPERS ======
+function escapeHtml(s) {
+  return String(s == null ? '' : s).replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+}
 
 function toImagePath(name) {
   return 'images/' + name.toLowerCase()
@@ -127,56 +86,276 @@ function toImagePath(name) {
     .replace(/'/g, '') + '.png';
 }
 
-function renderToons() {
-  const grid = document.getElementById('toonGrid');
-  if (!grid) return;
-  grid.innerHTML = toons.map((t, i) => {
-    const imgPath = toImagePath(t.name);
+function imageFor(item) {
+  if (item.image) return item.image;
+  if (item.baseName) return toImagePath(item.baseName);
+  return toImagePath(String(item.name || '').replace(/^Twisted\s+/i, ''));
+}
+
+function hashString(str) {
+  let h = 0;
+  for (let i = 0; i < str.length; i++) h = (h * 31 + str.charCodeAt(i)) >>> 0;
+  return h;
+}
+
+// ====== DATA ======
+const TOONS = window.DW_TOONS || [];
+const TWISTEDS = window.DW_TWISTEDS || [];
+
+// ====== CARD GRIDS ======
+function renderCardGrid(container, items, kind) {
+  if (!container) return;
+  container.innerHTML = items.map((t, i) => {
+    const img = imageFor(t);
+    const badge = t.badge || t.role || '';
+    const isTwisted = kind === 'twisted';
     return `
-      <div class="toon-card">
+      <div class="toon-card ${isTwisted ? 'twisted-card' : ''}" role="button" tabindex="0" data-kind="${kind}" data-index="${i}" aria-label="${escapeHtml(t.name)} — открыть досье">
         <div class="toon-img-wrap">
-          <img src="${imgPath}" alt="${t.name}" class="toon-img"
+          <img src="${escapeHtml(img)}" alt="${escapeHtml(t.name)}" class="toon-img ${isTwisted ? 'twisted-img' : ''}"
                onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
-          <span class="toon-emoji" style="display:none;">${t.emoji}</span>
+          <span class="toon-emoji" style="display:none;">${t.emoji || '❓'}</span>
         </div>
-        <h4>${t.name}</h4>
-        <div class="role">${t.role}</div>
-        <button class="btn-detail" data-index="${i}">Подробнее</button>
+        <h4>${escapeHtml(t.name)}</h4>
+        <div class="role">${escapeHtml(badge)}</div>
+        <button class="btn-detail" type="button" data-kind="${kind}" data-index="${i}">Подробнее</button>
       </div>
     `;
   }).join('');
 }
 
-function openModal(index) {
-  const t = toons[index];
-  let modal = document.getElementById('toonModal');
-  if (!modal) {
-    modal = document.createElement('div');
-    modal.id = 'toonModal';
-    modal.className = 'modal-overlay';
-    modal.innerHTML = `
-      <div class="modal">
-        <button class="modal-close">&times;</button>
-        <h3></h3>
-        <p></p>
-      </div>
-    `;
-    document.body.appendChild(modal);
-    modal.querySelector('.modal-close').addEventListener('click', () => modal.classList.remove('open'));
-    modal.addEventListener('click', (e) => { if (e.target === modal) modal.classList.remove('open'); });
-  }
-  modal.querySelector('h3').textContent = t.name;
-  modal.querySelector('p').textContent = t.desc;
-  modal.classList.add('open');
+function renderToons() {
+  renderCardGrid(document.getElementById('toonGrid'), TOONS, 'toon');
 }
 
-document.addEventListener('click', (e) => {
-  if (e.target.classList.contains('btn-detail')) {
-    openModal(parseInt(e.target.dataset.index));
+function renderTwisteds() {
+  renderCardGrid(document.getElementById('twistedGrid'), TWISTEDS, 'twisted');
+}
+
+// ====== RESEARCH BOOK MODAL ======
+let lastFocusedEl = null;
+
+function ensureResearchModal() {
+  let overlay = document.getElementById('researchOverlay');
+  if (overlay) return overlay;
+
+  overlay = document.createElement('div');
+  overlay.id = 'researchOverlay';
+  overlay.className = 'research-overlay';
+  overlay.setAttribute('role', 'dialog');
+  overlay.setAttribute('aria-modal', 'true');
+  overlay.setAttribute('aria-labelledby', 'rbName');
+  overlay.innerHTML = `
+    <div class="research-book" id="researchBook" tabindex="-1">
+      <div class="rb-ribbon" aria-hidden="true"></div>
+      <button class="rb-close" id="rbClose" type="button" aria-label="Закрыть досье">×</button>
+      <div class="rb-spine" aria-hidden="true"></div>
+
+      <section class="rb-page rb-page-left">
+        <div class="rb-topline">
+          <span class="rb-kicker">GARDENVIEW RESEARCH ARCHIVE</span>
+          <span class="rb-file" id="rbFile"></span>
+        </div>
+        <span class="rb-badge" id="rbBadge"></span>
+        <h2 class="rb-name" id="rbName"></h2>
+        <div class="rb-role" id="rbRole"></div>
+
+        <div class="rb-section">
+          <h3 class="rb-heading"><span class="rb-heading-icon">⚙</span> ABILITIES · Способности</h3>
+          <p class="rb-text" id="rbAbilities"></p>
+        </div>
+
+        <div class="rb-warning" id="rbWarning" hidden>
+          <h3 class="rb-heading rb-heading-danger"><span class="rb-heading-icon">⚠</span> WARNING · Предупреждение</h3>
+          <p class="rb-text" id="rbWarningText"></p>
+        </div>
+
+        <div class="rb-research">
+          <div class="rb-flask" aria-hidden="true">
+            <div class="rb-flask-neck"></div>
+            <div class="rb-flask-body">
+              <div class="rb-flask-liquid" id="rbFlaskLiquid"></div>
+              <div class="rb-flask-bubbles"><i></i><i></i><i></i></div>
+            </div>
+          </div>
+          <div class="rb-research-info">
+            <div class="rb-heading"><span class="rb-heading-icon">🧪</span> RESEARCH · Исследование</div>
+            <div class="rb-research-bar">
+              <div class="rb-research-fill" id="rbResearchFill"></div>
+              <span class="rb-research-pct" id="rbResearchPct">0%</span>
+            </div>
+            <div class="rb-research-note" id="rbResearchNote">Досье изучено полностью</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="rb-page rb-page-right">
+        <div class="rb-art-frame" id="rbArtFrame">
+          <div class="rb-sighting-bar">
+            <span class="rb-rec"><i></i> SIGHTING LOG</span>
+            <span class="rb-cam" id="rbCam"></span>
+          </div>
+          <div class="rb-sighting-screen">
+            <img id="rbArt" alt="" class="rb-art">
+            <span class="rb-fallback" id="rbFallback" hidden></span>
+            <div class="rb-scanlines" aria-hidden="true"></div>
+            <div class="rb-corners" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+            <div class="rb-sighting-stamp" id="rbStamp">ARCHIVED</div>
+            <div class="rb-sighting-time" id="rbTime"></div>
+          </div>
+        </div>
+
+        <div class="rb-section rb-lore">
+          <h3 class="rb-heading"><span class="rb-heading-icon">📖</span> LORE · История</h3>
+          <p class="rb-text" id="rbLore"></p>
+        </div>
+
+        <div class="rb-trinket">
+          <div class="rb-trinket-icon" id="rbTrinketIcon">📼</div>
+          <div class="rb-trinket-body">
+            <div class="rb-trinket-label">TRINKET · Тринкет за 100% исследования</div>
+            <div class="rb-trinket-name" id="rbTrinketName"></div>
+            <p class="rb-text" id="rbTrinketDesc"></p>
+          </div>
+        </div>
+      </section>
+    </div>
+  `;
+  document.body.appendChild(overlay);
+
+  document.getElementById('rbClose').addEventListener('click', closeResearchModal);
+  overlay.addEventListener('click', (e) => { if (e.target === overlay) closeResearchModal(); });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && overlay.classList.contains('open')) closeResearchModal();
+  });
+  return overlay;
+}
+
+function openResearchModal(kind, index) {
+  const list = kind === 'twisted' ? TWISTEDS : TOONS;
+  const item = list[index];
+  if (!item) return;
+
+  const overlay = ensureResearchModal();
+  const isTwisted = kind === 'twisted';
+  const num = String(index + 1).padStart(2, '0');
+  const hash = hashString(item.id || item.name || String(index));
+  const cam = 'CAM-0' + (1 + (hash % 9));
+  const mins = String(10 + (hash % 40)).padStart(2, '0');
+  const secs = String(hash % 60).padStart(2, '0');
+  const hour = String(20 + (hash % 4)).padStart(2, '0');
+  const pct = typeof item.research === 'number' ? item.research : 100;
+
+  overlay.dataset.kind = kind;
+  overlay.querySelector('.rb-file').textContent = `${isTwisted ? 'T' : 'A'}-${num} // ${item.rarity || ''}`;
+
+  const badge = document.getElementById('rbBadge');
+  badge.textContent = item.badge || item.rarity || '';
+  badge.className = 'rb-badge ' + (isTwisted ? 'rb-badge-danger' : 'rb-badge-toon');
+
+  document.getElementById('rbName').textContent = item.name;
+  document.getElementById('rbRole').textContent = isTwisted
+    ? `Скорость: ${item.speed || '—'} · Механика: ${item.mechanic || '—'}`
+    : `${item.rarity || 'Toon'} · Обитатель Гарденвью`;
+
+  document.getElementById('rbAbilities').textContent = item.abilities || '';
+  document.getElementById('rbLore').textContent = item.lore || '';
+
+  const warnBox = document.getElementById('rbWarning');
+  if (isTwisted && item.warning) {
+    warnBox.hidden = false;
+    document.getElementById('rbWarningText').textContent = item.warning;
+  } else {
+    warnBox.hidden = true;
   }
+
+  // Sighting frame
+  const frame = document.getElementById('rbArtFrame');
+  frame.classList.toggle('is-twisted', isTwisted);
+  const art = document.getElementById('rbArt');
+  const fallback = document.getElementById('rbFallback');
+  art.alt = item.name + (isTwisted ? ' — кадр наблюдения' : ' — архивный рендер');
+  art.style.display = '';
+  fallback.hidden = true;
+  art.onerror = () => { art.style.display = 'none'; fallback.hidden = false; fallback.textContent = item.emoji || '❓'; };
+  art.src = imageFor(item);
+  document.getElementById('rbFallback').textContent = item.emoji || '❓';
+  document.getElementById('rbCam').textContent = `${cam} // ${String(hour)}:${mins}:${secs}`;
+  document.getElementById('rbStamp').textContent = isTwisted ? 'SUBJECT UNSTABLE' : 'ARCHIVE FILE';
+  document.getElementById('rbTime').textContent = isTwisted ? `ЗАПИСЬ ${num} · ГАРДЕНВЬЮ` : `КАДР ${num} · ГАРДЕНВЬЮ`;
+
+  // Trinket
+  const trinket = item.trinket || {};
+  document.getElementById('rbTrinketIcon').textContent = trinket.emoji || '🎁';
+  document.getElementById('rbTrinketName').textContent = trinket.name || 'Тринкет исследователя';
+  document.getElementById('rbTrinketDesc').textContent = trinket.desc || '';
+
+  // Research flask
+  const fill = document.getElementById('rbResearchFill');
+  const liquid = document.getElementById('rbFlaskLiquid');
+  const pctEl = document.getElementById('rbResearchPct');
+  fill.style.width = '0%';
+  pctEl.textContent = '0%';
+  liquid.style.height = '0%';
+  requestAnimationFrame(() => {
+    fill.style.width = pct + '%';
+    liquid.style.height = Math.max(12, pct) + '%';
+    animateCounter(pctEl, 0, pct, 700);
+  });
+  document.getElementById('rbResearchNote').textContent = pct >= 100
+    ? 'Досье изучено полностью — тринкет получен'
+    : 'Досье изучено не полностью';
+
+  lastFocusedEl = document.activeElement;
+  document.body.classList.add('modal-open');
+  overlay.classList.add('open');
+  document.getElementById('researchBook').focus({ preventScroll: true });
+}
+
+function animateCounter(el, from, to, duration) {
+  const start = performance.now();
+  function tick(now) {
+    const p = Math.min(1, (now - start) / duration);
+    const ease = 1 - Math.pow(1 - p, 3);
+    el.textContent = Math.round(from + (to - from) * ease) + '%';
+    if (p < 1) requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+}
+
+function closeResearchModal() {
+  const overlay = document.getElementById('researchOverlay');
+  if (!overlay) return;
+  overlay.classList.remove('open');
+  document.body.classList.remove('modal-open');
+  if (lastFocusedEl && typeof lastFocusedEl.focus === 'function') {
+    lastFocusedEl.focus({ preventScroll: true });
+  }
+}
+
+// Card click delegation (grids + keyboard)
+document.addEventListener('click', (e) => {
+  const trigger = e.target.closest('.btn-detail, .toon-card');
+  if (!trigger) return;
+  const holder = trigger.closest('.toon-card') || trigger;
+  const kind = trigger.dataset.kind || holder.dataset.kind;
+  const index = parseInt(trigger.dataset.index || holder.dataset.index, 10);
+  if (!kind || Number.isNaN(index)) return;
+  openResearchModal(kind, index);
+});
+
+document.addEventListener('keydown', (e) => {
+  if (e.key !== 'Enter' && e.key !== ' ') return;
+  const card = e.target.closest && e.target.closest('.toon-card');
+  if (!card || e.target.closest('.btn-detail')) return;
+  e.preventDefault();
+  const kind = card.dataset.kind;
+  const index = parseInt(card.dataset.index, 10);
+  if (kind && !Number.isNaN(index)) openResearchModal(kind, index);
 });
 
 if (document.getElementById('toonGrid')) renderToons();
+if (document.getElementById('twistedGrid')) renderTwisteds();
 
 // ====== TIMELINE ======
 const timelineDots = document.querySelectorAll('.timeline-dot');

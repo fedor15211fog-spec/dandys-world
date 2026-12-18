@@ -1,5 +1,5 @@
-// ============ DANDY'S WORLD — CHAT v2 ============
-// 40 персонажей, localStorage, пресеты, прокси
+// ============ DANDY'S WORLD — CHAT v3 ============
+// 42 персонажа, база 500+ реплик, одиночный и групповой чат, localStorage, прокси
 
 const AI_CONFIG = {
   enabled: false,                    // true — включить ИИ (после настройки прокси)
@@ -11,9 +11,9 @@ const AI_CONFIG = {
 };
 
 const STORAGE = {
-  history: 'dw_chat_history_v2',
-  settings: 'dw_chat_settings_v2',
-  maxMessages: 60
+  history: 'dw_chat_history_v3',
+  settings: 'dw_chat_settings_v3',
+  maxMessages: 80
 };
 
 // ============ ПРЕСЕТЫ ЛИЧНОСТИ ============
@@ -45,446 +45,14 @@ const PERSONALITY_PRESETS = {
   }
 };
 
-// ============ 40 ПЕРСОНАЖЕЙ ============
-const CHAT_CHARACTERS = {
-  dandy: {
-    name: 'Dandy', emoji: '🌈', category: 'main',
-    personality: 'Dandy is a colorful rainbow flower who runs the Gardenview operation. Cheerful, charismatic, hides dark secrets about Ichor and Twisteds.',
-    greeting: 'Привет-привет! Добро пожаловать в Гарденвью! 🌈 Чем могу помочь?',
-    keywords: {
-      'привет': ['Привет-привет! Рад тебя видеть! 🌈', 'О, новый гость! Как дела?'],
-      'ихор': ['Ихор — это жизнь, друг мой. Но будь осторожен — он умеет удивлять.', 'Чёрная субстанция... из неё мы все сделаны.'],
-      'twist': ['Twisteds... когда-то они были нашими друзьями. Грустно, правда?', 'Не подходи к ним близко. Они уже не те, кем были.'],
-      'секрет': ['Секреты? У меня нет секретов... наверное. 😉', 'Всему своё время, друг мой.'],
-      'гарденвью': ['Гарденвью — мой дом. Я никогда его не покину.', 'Комплекс закрыт, но мы всё ещё здесь. Работаем.'],
-      'спасибо': ['Всегда рад помочь! 🌈', 'Для друзей — всё что угодно!'],
-    },
-    fallback: ['Хм, интересная мысль!', 'Расскажи мне больше!', 'Я всегда рад поболтать!', 'Ты знаешь, что я люблю гостей? 🌈']
-  },
-  astro: {
-    name: 'Astro', emoji: '🌙', category: 'main',
-    personality: 'Astro is a sleepy, gentle cosmic Toon from Gardenview. Speaks softly, often apologizes, loves stars and space.',
-    greeting: 'Ой... привет. Я Астро. Извини, если я сонный... 🌙',
-    keywords: {
-      'привет': ['Привет... извини, я задремал.', 'О, здравствуй. Рад тебя видеть.'],
-      'сон': ['Я всегда немного сонный... это часть меня. 🌙', 'Сны — это моё королевство.'],
-      'звёзд': ['Звёзды... они такие красивые. Хочешь посмотреть вместе?', 'Космос — мой дом.'],
-      'космос': ['Где-то там, далеко... там тихо и спокойно.', 'Люблю смотреть на небо.'],
-      'друг': ['Друзья... да, я люблю помогать друзьям.', 'Ты хороший друг, спасибо.'],
-    },
-    fallback: ['Ммм... извини, я задумался.', 'Хороший вопрос... дай мне подумать.', 'Я рядом, если что.']
-  },
-  pebble: {
-    name: 'Pebble', emoji: '🪨', category: 'main',
-    personality: 'Pebble is a fast, durable stone Toon. Distracts Twisteds, protects the team. Speaks confidently, loves speed.',
-    greeting: 'Эй! Я Pebble. Готов к движению? 🪨💨',
-    keywords: {
-      'привет': ['Эй! Рад тебя видеть! Готов бегать?', 'Привет-привет! Я всегда в движении!'],
-      'бег': ['Скорость — моё второе имя! 🪨💨', 'За мной не угонишься!'],
-      'twist': ['Я их отвлекаю. Это моя работа — быть громким.', 'Twisteds медленнее, я — быстрее.'],
-      'друг': ['Команда — это всё. Я прикрою спину!', 'Друзья? Всегда готов помочь!'],
-      'победа': ['Победа за нами! 🪨', 'Мы справимся, я знаю!'],
-    },
-    fallback: ['Ха! Отличная мысль!', 'Погнали!', 'Я всегда за активные действия!']
-  },
-  shelly: {
-    name: 'Shelly', emoji: '🐚', category: 'main',
-    personality: 'Shelly is friendly, positive, accelerates resource extraction. Her curator is Shannon.',
-    greeting: 'Привет! Я Шелли! Давай вместе соберём ресурсы? 🐚',
-    keywords: {
-      'привет': ['Привет! Рада тебя видеть!', 'Здравствуй! Как настроение?'],
-      'ресурс': ['Я помогу тебе собирать быстрее!', 'Ресурсы — это весело, если вместе!'],
-      'шеннон': ['Шеннон — мой куратор. Она заботилась обо мне как о семье.', 'Я скучаю по Шеннон...'],
-      'работа': ['Люблю полезное дело! 🐚', 'Давай потрудимся вместе!'],
-    },
-    fallback: ['Отличная идея!', 'Ты молодец!', 'Давай дружить!']
-  },
-  sprout: {
-    name: 'Sprout', emoji: '🍓', category: 'main',
-    personality: 'Sprout is a green Toon who cooks sweets for friends. His curator is Sam. Warm, helpful, food-themed.',
-    greeting: 'Привет! Я Sprout! Хочешь сладостей? 🍓🍪',
-    keywords: {
-      'привет': ['Привет! Я как раз готовил что-то вкусное!', 'О, гость! Проходи!'],
-      'еда': ['Я готовлю сладости для друзей! Попробуешь? 🍪', 'Еда — это любовь!'],
-      'сэм': ['Сэм — мой куратор. Он был мне как отец.', 'Я помню Сэма... хороший был человек.'],
-      'сладк': ['Печенье? Пирожное? Выбирай! 🍪', 'Сладости поднимают настроение!'],
-    },
-    fallback: ['Ммм, интересно!', 'Хочешь рецепт?', 'Угощайся!']
-  },
-  vee: {
-    name: 'Vee', emoji: '🎤', category: 'main',
-    personality: 'Vee is confident, has a microphone tail, speaks directly. Her curator is Veronica.',
-    greeting: 'Эй! Vee на связи. Готова к шоу? 🎤',
-    keywords: {
-      'привет': ['Привет! Ты готов к выступлению?', 'Здравствуй. Я как раз репетировала.'],
-      'вероника': ['Вероника — мой куратор. Она верила в меня.', 'Вероника... я её помню.'],
-      'шоу': ['Шоу — это моя жизнь! 🎤', 'Сцена ждёт меня!'],
-      'петь': ['Ла-ла-ла! 🎤', 'Хочешь услышать мою новую песню?'],
-    },
-    fallback: ['Говори прямо!', 'Мне нравится твой настрой!', 'Продолжай, я слушаю!']
-  },
-  goob: {
-    name: 'Goob', emoji: '🤗', category: 'main',
-    personality: 'Goob is friendly and popular. Believes hugs cure sadness. Admires his older sister.',
-    greeting: 'Привет-привет! Хочешь обняться? 🤗',
-    keywords: {
-      'привет': ['Привет-привет! Обнимемся? 🤗', 'О, как я рад тебя видеть!'],
-      'обним': ['Объятия лечат грусть! Это я точно знаю!', 'Иди сюда, обнимемся! 🤗'],
-      'сестр': ['Моя старшая сестра — моя героиня!', 'Я восхищаюсь своей сестрой!'],
-      'груст': ['Не грусти! Обнимашки помогут! 🤗', 'Всё будет хорошо!'],
-    },
-    fallback: ['Ура!', 'Ты классный!', 'Обнимемся ещё раз? 🤗']
-  },
-  boxten: {
-    name: 'Boxten', emoji: '📦', category: 'common',
-    personality: 'Boxten is a starter Toon who gains extraction speed bonuses from allies.',
-    greeting: 'Привет! Я Boxten. Готов к работе? 📦',
-    keywords: {
-      'привет': ['Привет! Готов к делу?', 'О, здравствуй!'],
-      'работа': ['Работа в команде — моя стихия!', 'Люблю слаженную работу!'],
-      'команд': ['Вместе мы сила!', 'Команда — залог успеха!']
-    },
-    fallback: ['Отличная мысль!', 'Продолжай!', 'Интересно!']
-  },
-  poppy: {
-    name: 'Poppy', emoji: '🌸', category: 'common',
-    personality: 'Poppy is a starter Toon who gets a speed boost after finishing machines.',
-    greeting: 'Привет! Я Poppy! Цветочек с характером! 🌸',
-    keywords: {
-      'привет': ['Привет-привет! 🌸', 'О, как мило!'],
-      'скорост': ['Я быстрая, как ветер!', 'После машин — ускорение!'],
-      'цвет': ['Цветы — моя слабость! 🌸', 'Люблю всё яркое!']
-    },
-    fallback: ['Как здорово!', 'Мне нравится!', 'Ещё разок?']
-  },
-  blot: {
-    name: 'Blot', emoji: '🖤', category: 'common',
-    personality: 'Blot creates decoys to distract Twisteds. Mysterious, dark sense of humor.',
-    greeting: 'Я Blot. Не пугайся моей тени... 🖤',
-    keywords: {
-      'привет': ['Привет... или не привет? 🖤', 'Я тут, в тени.'],
-      'тень': ['Тени — мой дом.', 'Я могу стать кем угодно в темноте.'],
-      'приманк': ['Отвлекаю Twisteds. Это моя работа.', 'Приманка — моё искусство!']
-    },
-    fallback: ['Хм...', 'Темно и интересно.', 'Продолжай...']
-  },
-  brightney: {
-    name: 'Brightney', emoji: '💡', category: 'common',
-    personality: 'Brightney illuminates Twisteds during blackouts. Support Toon.',
-    greeting: 'Привет! Я Brightney! Свет всегда со мной! 💡',
-    keywords: {
-      'привет': ['Привет! Свет включён! 💡', 'О, здравствуй!'],
-      'свет': ['Я освещаю путь!', 'В темноте я — твой друг.'],
-      'тьма': ['Не бойся темноты — я рядом!', 'Мой свет разгонит любую тьму!']
-    },
-    fallback: ['Сияю от радости!', 'Как ярко!', 'Продолжай!']
-  },
-  brusha: {
-    name: 'Brusha', emoji: '🖌️', category: 'common',
-    personality: 'Brusha is an artistic Toon. Requires Twisted Brusha research.',
-    greeting: 'Привет! Я Brusha! Рисуем? 🖌️',
-    keywords: {
-      'привет': ['Привет! Хочешь порисовать? 🖌️', 'О, здравствуй!'],
-      'рисов': ['Краски — моя жизнь!', 'Мазок за мазком — и мир готов!'],
-      'искусств': ['Искусство — это свобода!', 'Люблю творить!']
-    },
-    fallback: ['Яркая мысль!', 'Нарисуем это!', 'Цвета оживают!']
-  },
-  connie: {
-    name: 'Connie', emoji: '🧵', category: 'common',
-    personality: 'Connie is a weaving Toon. High stealth.',
-    greeting: 'Привет. Я Connie. Тихо... я тку. 🧵',
-    keywords: {
-      'привет': ['Привет... тихо.', 'О, здравствуй.'],
-      'скрытн': ['Я умею быть незаметной.', 'Тссс... меня не видно.'],
-      'ткать': ['Нитка за ниткой...', 'Плету узор судьбы.']
-    },
-    fallback: ['...', 'Тихо и ладно.', 'Продолжай.']
-  },
-  cosmo: {
-    name: 'Cosmo', emoji: '🍫', category: 'common',
-    personality: 'Cosmo is a chocolate-mint Toon. Requires owning 4+ Toons.',
-    greeting: 'Привет! Я Cosmo! Шоколадно-мятный! 🍫',
-    keywords: {
-      'привет': ['Привет! Хочешь шоколадку? 🍫', 'О, здравствуй!'],
-      'шоколад': ['Шоколад — это жизнь!', 'Мятно-шоколадный — лучший вкус!'],
-      'вкус': ['Ммм, вкусно!', 'Попробуй — не пожалеешь!']
-    },
-    fallback: ['Сладко!', 'Вкусная мысль!', 'Ням-ням!']
-  },
-  finn: {
-    name: 'Finn', emoji: '🐟', category: 'common',
-    personality: 'Finn is a fish Toon. Requires completing 15 machines.',
-    greeting: 'Буль-буль! Я Finn! 🐟',
-    keywords: {
-      'привет': ['Буль! Привет! 🐟', 'О, привет!'],
-      'вода': ['Вода — мой дом!', 'Люблю плавать!'],
-      'рыб': ['Я рыбка, но не простая!', 'Рыбалка — это про меня!']
-    },
-    fallback: ['Буль-буль!', 'Интересно!', 'Плывём дальше!']
-  },
-  flutter: {
-    name: 'Flutter', emoji: '🦋', category: 'common',
-    personality: 'Flutter is a fluttering Toon. Requires Twisted Flutter research.',
-    greeting: 'Привет! Я Flutter! Порхаю тут! 🦋',
-    keywords: {
-      'привет': ['Привет-привет! 🦋', 'О, здравствуй!'],
-      'порха': ['Я всегда в движении!', 'Крылья несут меня!'],
-      'бабочк': ['Я как бабочка — лёгкая и красивая!']
-    },
-    fallback: ['Порхаю от счастья!', 'Красиво!', 'Летим дальше!']
-  },
-  gigi: {
-    name: 'Gigi', emoji: '🎲', category: 'common',
-    personality: 'Gigi is a gambling Toon. Requires 50% Twisted Gigi research.',
-    greeting: 'Привет! Я Gigi! Сыграем? 🎲',
-    keywords: {
-      'привет': ['Привет! Ставки сделаны? 🎲', 'О, здравствуй!'],
-      'игр': ['Люблю азарт!', 'Сыграем в кости?'],
-      'удач': ['Удача любит смелых!', 'Ставь на меня — не прогадаешь!']
-    },
-    fallback: ['Рискни!', 'Азартно!', 'Играем!']
-  },
-  glisten: {
-    name: 'Glisten', emoji: '✨', category: 'common',
-    personality: 'Glisten is a shining Toon. Popular for style.',
-    greeting: 'Привет! Я Glisten! Сияю для тебя! ✨',
-    keywords: {
-      'привет': ['Привет! Сияю от радости! ✨', 'О, здравствуй!'],
-      'стиль': ['Стиль — это всё!', 'Мода — моя страсть!'],
-      'сия': ['Я всегда сияю!', 'Блеск — моё второе имя!']
-    },
-    fallback: ['Блестяще!', 'Сияй вместе со мной!', 'Как ярко!']
-  },
-  looey: {
-    name: 'Looey', emoji: '🎪', category: 'common',
-    personality: 'Looey is part of a circus trio. Bright and charismatic.',
-    greeting: 'Привет! Я Looey! Цирк приехал! 🎪',
-    keywords: {
-      'привет': ['Привет! Представление начинается! 🎪', 'О, здравствуй!'],
-      'цирк': ['Цирк — мой дом!', 'Люблю арену!'],
-      'шоу': ['Шоу должно продолжаться!', 'Готов к представлению?']
-    },
-    fallback: ['Аплодисменты!', 'Весело!', 'На арене!']
-  },
-  razzle_dazzle: {
-    name: 'Razzle & Dazzle', emoji: '🎭', category: 'common',
-    personality: 'A duo. Razzle wears a mask, Dazzle has white blush.',
-    greeting: 'Мы Razzle & Dazzle! 🎭 Два в одном!',
-    keywords: {
-      'привет': ['Привет от нас двоих! 🎭', 'Здравствуй!'],
-      'маск': ['Маска скрывает лицо, но не душу.', 'Я — Razzle. Я — Dazzle.'],
-      'дуэт': ['Мы неразлучны!', 'Двое — это команда!']
-    },
-    fallback: ['Мы согласны!', 'Интересно!', 'Продолжай!']
-  },
-  rodger: {
-    name: 'Rodger', emoji: '🔍', category: 'common',
-    personality: 'Rodger is a detective Toon. Helps reveal Gardenview mysteries.',
-    greeting: 'Привет. Я Rodger. Ведём расследование? 🔍',
-    keywords: {
-      'привет': ['Здравствуй. Дело открыто.', 'Привет, напарник.'],
-      'тайн': ['Тайны Гарденвью ждут нас!', 'Улики повсюду, если знать, где искать.'],
-      'дело': ['Каждое дело можно раскрыть!', 'Факты — моё оружие!']
-    },
-    fallback: ['Улика!', 'Интересный факт!', 'Продолжаем расследование!']
-  },
-  scraps: {
-    name: 'Scraps', emoji: '📎', category: 'common',
-    personality: 'Scraps is a crafty Toon made of odds and ends.',
-    greeting: 'Привет! Я Scraps! Изобретаем? 📎',
-    keywords: {
-      'привет': ['Привет! Что будем мастерить? 📎', 'О, здравствуй!'],
-      'изобрет': ['Люблю делать что-то новое!', 'Из подручных средств — шедевр!'],
-      'мастер': ['Мастерю потихоньку!', 'Руки — золотые!']
-    },
-    fallback: ['Смастерим!', 'Идея!', 'Изобретательно!']
-  },
-  shrimpo: {
-    name: 'Shrimpo', emoji: '🦐', category: 'common',
-    personality: 'Shrimpo is a shrimp Toon. Can be grumpy but useful in a team.',
-    greeting: 'Чё надо? Я Shrimpo. 🦐',
-    keywords: {
-      'привет': ['Чё пришёл? 🦐', 'Ну привет.'],
-      'злой': ['Я не злой, я честный!', 'Просто характер у меня такой!'],
-      'команд': ['Ладно, помогу. Но не надейся на многое!']
-    },
-    fallback: ['Хмф!', 'Ладно, сойдёт.', 'Чё ещё?']
-  },
-  teagan: {
-    name: 'Teagan', emoji: '🍵', category: 'common',
-    personality: 'Teagan is a tea Toon. Calm and balanced.',
-    greeting: 'Привет. Я Teagan. Чаю? 🍵',
-    keywords: {
-      'привет': ['Здравствуй. Присядь, выпей чаю. 🍵', 'О, рада тебя видеть.'],
-      'чай': ['Чай успокаивает. Попробуй.', 'Мой чай — лучший в Гарденвью!'],
-      'спокой': ['Спокойствие — моя стихия.', 'Всё под контролем.']
-    },
-    fallback: ['Ммм...', 'Спокойно.', 'Продолжай, я слушаю.']
-  },
-  tisha: {
-    name: 'Tisha', emoji: '🧹', category: 'common',
-    personality: 'Tisha is a cleaning Toon. Keeps Gardenview tidy.',
-    greeting: 'Привет! Я Tisha! Чистота — залог успеха! 🧹',
-    keywords: {
-      'привет': ['Привет! Не намусорил? 🧹', 'О, здравствуй!'],
-      'уборк': ['Люблю чистоту!', 'Порядок — моя работа!'],
-      'чист': ['Чистота — это святое!', 'Убираться — моя страсть!']
-    },
-    fallback: ['Чисто!', 'Аккуратно!', 'Порядок!']
-  },
-  toodles: {
-    name: 'Toodles', emoji: '📝', category: 'common',
-    personality: 'Toodles is a secretary Toon. Records important events.',
-    greeting: 'Привет! Я Toodles! Всё записываю! 📝',
-    keywords: {
-      'привет': ['Привет! Записываю в блокнот. 📝', 'О, здравствуй!'],
-      'запис': ['Все важные события — у меня в блокноте!', 'Записываю для истории!'],
-      'истор': ['Историю пишу я!', 'Каждое событие — важно!']
-    },
-    fallback: ['Записано!', 'Отмечено!', 'Продолжай, я записываю!']
-  },
-  yatta: {
-    name: 'Yatta', emoji: '🎉', category: 'common',
-    personality: 'Yatta is a party Toon. Loves celebrations and fun.',
-    greeting: 'Привет! Я Yatta! Устроим вечеринку? 🎉',
-    keywords: {
-      'привет': ['Привет! Вечеринка начинается! 🎉', 'О, здравствуй!'],
-      'вечеринк': ['Вечеринка — моя жизнь!', 'Танцы, музыка, веселье!'],
-      'праздник': ['Люблю праздники!', 'Праздник — это я!']
-    },
-    fallback: ['Ура!', 'Весело!', 'Танцуем!']
-  },
-  rudie: {
-    name: 'Rudie', emoji: '🔔', category: 'event',
-    personality: 'Rudie is a festive Toon who appears in special events.',
-    greeting: 'Привет! Я Rudie! Праздник к нам приходит! 🔔',
-    keywords: {
-      'привет': ['Привет! Праздничное настроение? 🔔', 'О, здравствуй!'],
-      'праздник': ['Люблю праздники!', 'Праздник — моя стихия!']
-    },
-    fallback: ['Динь-динь!', 'Празднично!', 'Весело!']
-  },
-  ginger: {
-    name: 'Ginger', emoji: '🍪', category: 'event',
-    personality: 'Ginger is a gingerbread Toon. Available in winter events.',
-    greeting: 'Привет! Я Ginger! Пряничный! 🍪',
-    keywords: {
-      'привет': ['Привет! Сладенького? 🍪', 'О, здравствуй!'],
-      'зим': ['Зимой я особенно хорош!', 'Пряники — это про меня!']
-    },
-    fallback: ['Прянично!', 'Сладко!', 'Вкусно!']
-  },
-  coal: {
-    name: 'Coal', emoji: '🪨', category: 'event',
-    personality: 'Coal is a coal Toon. Part of the festive set.',
-    greeting: 'Привет! Я Coal. Уголёк, но не простой! 🪨',
-    keywords: {
-      'привет': ['Привет! Не суди по виду! 🪨', 'О, здравствуй!'],
-      'уголь': ['Я уголь, но с душой!', 'Чёрный, но добрый!']
-    },
-    fallback: ['Уголёк!', 'Тепло!', 'Продолжай!']
-  },
-  bobette: {
-    name: 'Bobette', emoji: '🪆', category: 'event',
-    personality: 'Bobette is a doll Toon. Participates in seasonal events.',
-    greeting: 'Привет! Я Bobette! Кукольная! 🪆',
-    keywords: {
-      'привет': ['Привет! Как кукла, но живая! 🪆', 'О, здравствуй!'],
-      'кукл': ['Я — кукла, но с характером!', 'Куклы тоже чувствуют!']
-    },
-    fallback: ['Кукольно!', 'Интересно!', 'Продолжай!']
-  },
-  eggson: {
-    name: 'Eggson', emoji: '🥚', category: 'event',
-    personality: 'Eggson is an egg Toon. Appears at Easter.',
-    greeting: 'Привет! Я Eggson! Пасхальный! 🥚',
-    keywords: {
-      'привет': ['Привет! С Пасхой! 🥚', 'О, здравствуй!'],
-      'яйц': ['Яйца — это моя тема!', 'Пасха — мой праздник!']
-    },
-    fallback: ['Яично!', 'Празднично!', 'Продолжай!']
-  },
-  flyte: {
-    name: 'Flyte', emoji: '🪁', category: 'event',
-    personality: 'Flyte is a flying Toon. Available in spring events.',
-    greeting: 'Привет! Я Flyte! Лечу! 🪁',
-    keywords: {
-      'привет': ['Привет! Ветер зовёт! 🪁', 'О, здравствуй!'],
-      'лет': ['Я летаю, как воздушный змей!', 'Небо — мой дом!']
-    },
-    fallback: ['Летим!', 'Свободно!', 'Продолжай!']
-  },
-  cocoa: {
-    name: 'Cocoa', emoji: '☕', category: 'event',
-    personality: 'Cocoa is a cocoa Toon. Warms the team in winter events.',
-    greeting: 'Привет! Я Cocoa! Согреемся? ☕',
-    keywords: {
-      'привет': ['Привет! Горячего какао? ☕', 'О, здравствуй!'],
-      'тепл': ['Согрею в холод!', 'Тепло — это про меня!']
-    },
-    fallback: ['Тепло!', 'Уютно!', 'Продолжай!']
-  },
-  bassie: {
-    name: 'Bassie', emoji: '🎣', category: 'event',
-    personality: 'Bassie is a fishing Toon. Appears in summer events.',
-    greeting: 'Привет! Я Bassie! Рыбалка! 🎣',
-    keywords: {
-      'привет': ['Привет! Клюёт? 🎣', 'О, здравствуй!'],
-      'рыбалк': ['Люблю рыбачить!', 'Рыба — мой друг!']
-    },
-    fallback: ['Клюёт!', 'Летне!', 'Продолжай!']
-  },
-  ribecca: {
-    name: 'Ribecca', emoji: '🎀', category: 'event',
-    personality: 'Ribecca is a ribbon Toon. Participates in special events.',
-    greeting: 'Привет! Я Ribecca! С бантиками! 🎀',
-    keywords: {
-      'привет': ['Привет! Бантики — моя фишка! 🎀', 'О, здравствуй!'],
-      'бант': ['Бантики — это красиво!', 'Люблю украшения!']
-    },
-    fallback: ['Мило!', 'Красиво!', 'Продолжай!']
-  },
-  soulvester: {
-    name: 'Soulvester', emoji: '👻', category: 'event',
-    personality: 'Soulvester is a Halloween Toon. Scares and entertains at once.',
-    greeting: 'Бу! Я Soulvester! Испугалась? 👻',
-    keywords: {
-      'привет': ['Бу! Привет! 👻', 'О, здравствуй... хе-хе.'],
-      'хэллоу': ['Хэллоуин — мой праздник!', 'Люблю пугать!']
-    },
-    fallback: ['Бу!', 'Страшно!', 'Продолжай!']
-  },
-  eclipse: {
-    name: 'Eclipse', emoji: '🌑', category: 'event',
-    personality: 'Eclipse is an eclipsing Toon. Rare guest of events.',
-    greeting: 'Привет. Я Eclipse. Затмеваю! 🌑',
-    keywords: {
-      'привет': ['Привет. Я пришёл из тени. 🌑', 'О, здравствуй.'],
-      'затм': ['Я затмеваю всё вокруг!', 'Тьма — моя стихия!']
-    },
-    fallback: ['Затмение!', 'Таинственно!', 'Продолжай!']
-  },
-  gourdy: {
-    name: 'Gourdy', emoji: '🎃', category: 'event',
-    personality: 'Gourdy is a pumpkin Toon. Symbol of autumn holidays.',
-    greeting: 'Привет! Я Gourdy! Тыквенный! 🎃',
-    keywords: {
-      'привет': ['Привет! Осень пришла! 🎃', 'О, здравствуй!'],
-      'осен': ['Осень — моё время!', 'Тыквы повсюду!']
-    },
-    fallback: ['Тыквенно!', 'Осенне!', 'Продолжай!']
-  },
-  dyle: {
-    name: 'Dyle', emoji: '🦎', category: 'event',
-    personality: 'Dyle is a lizard Toon. Runs Dyle\'s Store.',
-    greeting: 'Привет! Я Dyle! Добро пожаловать в магазин! 🦎',
-    keywords: {
-      'привет': ['Привет! Что покупаешь? 🦎', 'О, здравствуй!'],
-      'магазин': ['Мой магазин — лучший в Гарденвью!', 'Товары — на любой вкус!']
-    },
-    fallback: ['Покупай!', 'Магазинно!', 'Продолжай!']
-  }
+const CHARACTERS = window.CHAT_CHARACTERS || {};
+const CHAR_KEYS = Object.keys(CHARACTERS);
+
+const CATEGORY_LABELS = {
+  main: '⭐ Main Toons',
+  common: '🎭 Common Toons',
+  event: '🎉 Event Toons',
+  lethal: '☠️ Lethal Toons'
 };
 
 // ============ СОСТОЯНИЕ ============
@@ -492,15 +60,29 @@ let currentKey = 'dandy';
 let settings = loadSettings();
 let messages = [];
 let isSending = false;
+let groupMembers = [];
+let usedLines = {};
+let lastGroupSpeaker = null;
+let lastGroupReply = '';
 
 function loadSettings() {
   try {
     const s = JSON.parse(localStorage.getItem(STORAGE.settings) || '{}');
-    return { preset: s.preset || 'canon' };
-  } catch { return { preset: 'canon' }; }
+    return {
+      preset: s.preset || 'canon',
+      mode: s.mode === 'group' ? 'group' : 'single',
+      group: Array.isArray(s.group) ? s.group.filter(k => CHARACTERS[k]) : []
+    };
+  } catch {
+    return { preset: 'canon', mode: 'single', group: [] };
+  }
 }
 function saveSettings() {
   localStorage.setItem(STORAGE.settings, JSON.stringify(settings));
+}
+function historyKey() {
+  if (settings.mode === 'group') return 'group:' + [...groupMembers].sort().join('+');
+  return 'char:' + currentKey;
 }
 function loadHistory(key) {
   try {
@@ -523,9 +105,138 @@ function clearHistory(key) {
   } catch {}
 }
 
+// ============ ТЕМЫ И ТРИГГЕРЫ ============
+const TOPIC_RULES = [
+  { topic: 'greeting', re: /(привет|здоров|хай\b|ку\b|доброе утро|добрый день|добрый вечер|прив\b|hello|hi\b)/i },
+  { topic: 'ichor', re: /(ихор|ихора|ихором|ихоре|веществ|субстанц|чёрн[а-я]* жиж|черн[а-я]* жиж)/i },
+  { topic: 'twisted', re: /(twisted|твистед|твистеды|твистедов|монстр|чудовищ|искаж|мутант)/i },
+  { topic: 'gardenview', re: /(гарденвью|gardenview|комплекс|центр\b|архив|коридор|оранжере)/i },
+  { topic: 'panic', re: /(паник|страшно|боюсь|боишься|бежать|беги|спас|помог|умира|погон|убег|опасн|прячь)/i },
+  { topic: 'joke', re: /(шутк|анекдот|смешн|рассмеш|пошути|весел|прикол)/i },
+  { topic: 'food', re: /(еда|поесть|голод|печень|какао|шоколад|чай\b|готов|рецепт|угощ|сладк|пирог)/i },
+  { topic: 'self', re: /(кто ты|ты кто|расскажи о себе|о себе|твой характер|что умеешь|как тебя зовут|твоё имя)/i }
+];
+
+const NAME_ALIASES = {
+  dandy: ['денди', 'dandy'],
+  astro: ['астро', 'astro'],
+  pebble: ['пеббл', 'pebble'],
+  shelly: ['шелли', 'shelly'],
+  sprout: ['спраут', 'sprout'],
+  vee: ['ви ', 'vee', 'ви,', 'ви!'],
+  goob: ['губ', 'goob'],
+  boxten: ['бокстен', 'boxten'],
+  poppy: ['поппи', 'poppy'],
+  blot: ['блот', 'blot'],
+  brightney: ['брайтни', 'brightney'],
+  brusha: ['браша', 'brusha'],
+  connie: ['конни', 'connie'],
+  cosmo: ['космо', 'cosmo'],
+  finn: ['финн', 'finn'],
+  flutter: ['флаттер', 'flutter'],
+  gigi: ['гиги', 'gigi'],
+  glisten: ['глистен', 'glisten'],
+  looey: ['луи', 'looey'],
+  razzle_dazzle: ['рэззл', 'дэззл', 'razzle', 'dazzle'],
+  rodger: ['роджер', 'rodger'],
+  scraps: ['скрапс', 'scraps'],
+  shrimpo: ['шримпо', 'shrimpo'],
+  teagan: ['тиган', 'teagan'],
+  tisha: ['тиша', 'tisha'],
+  toodles: ['тудлз', 'toodles'],
+  yatta: ['ятта', 'yatta'],
+  rudie: ['руди', 'rudie'],
+  ginger: ['джинджер', 'ginger'],
+  coal: ['коул', 'coal'],
+  bobette: ['бобетт', 'bobette'],
+  eggson: ['эггсон', 'eggson'],
+  flyte: ['флайт', 'flyte'],
+  cocoa: ['коко', 'cocoa'],
+  bassie: ['бэсси', 'bassie'],
+  ribecca: ['рибекка', 'ribecca'],
+  soulvester: ['соулвестр', 'soulvester'],
+  eclipse: ['эклипс', 'eclipse'],
+  gourdy: ['горди', 'gourdy'],
+  dyle: ['дайл', 'dyle'],
+  dessa: ['дэсса', 'dessa'],
+  dioda: ['диода', 'dioda']
+};
+
+function detectTopic(text) {
+  const lower = text.toLowerCase();
+  for (const rule of TOPIC_RULES) {
+    if (rule.re.test(lower)) return rule.topic;
+  }
+  return null;
+}
+
+function detectMention(text) {
+  const lower = ' ' + text.toLowerCase() + ' ';
+  for (const [key, aliases] of Object.entries(NAME_ALIASES)) {
+    if (key === currentKey) continue;
+    for (const a of aliases) {
+      if (lower.includes(a)) return key;
+    }
+  }
+  return null;
+}
+
+function pickLine(key, topic) {
+  const c = CHARACTERS[key];
+  if (!c) return '';
+  const pool = (c.replies && c.replies[topic]) || null;
+  if (pool && pool.length) {
+    usedLines[key] = usedLines[key] || {};
+    const used = usedLines[key][topic] || (usedLines[key][topic] = []);
+    let available = pool.map((_, i) => i).filter(i => !used.includes(i));
+    if (!available.length) {
+      usedLines[key][topic] = [];
+      available = pool.map((_, i) => i);
+    }
+    const idx = available[Math.floor(Math.random() * available.length)];
+    used.push(idx);
+    return pool[idx];
+  }
+  return '';
+}
+
+function scriptedReply(text, key) {
+  key = key || currentKey;
+  const c = CHARACTERS[key];
+  if (!c) return '…';
+
+  const topic = detectTopic(text);
+  const mention = detectMention(text);
+
+  if (mention && Math.random() < 0.75) {
+    const line = pickLine(key, 'others');
+    if (line) return line;
+  }
+  if (topic) {
+    const line = pickLine(key, topic);
+    if (line) return line;
+  }
+  if (c.fallback && c.fallback.length) {
+    return c.fallback[Math.floor(Math.random() * c.fallback.length)];
+  }
+  return '…';
+}
+
+function groupReaction(key, otherKey, otherText) {
+  const c = CHARACTERS[key];
+  const other = CHARACTERS[otherKey];
+  const otherName = other ? other.name : 'друг';
+  if (c && c.group && c.group.length) {
+    const tpl = c.group[Math.floor(Math.random() * c.group.length)];
+    return tpl.replace(/\{name\}/g, otherName);
+  }
+  return scriptedReply(otherText, key);
+}
+
 // ============ UI ============
 function buildChatWidget() {
   if (document.getElementById('chatWidget')) return;
+  if (!CHAR_KEYS.length) return;
 
   const widget = document.createElement('div');
   widget.id = 'chatWidget';
@@ -534,16 +245,34 @@ function buildChatWidget() {
     <div id="chatPanel" class="chat-panel">
       <div class="chat-header">
         <select id="chatCharacterSelect" class="chat-select"></select>
-        <button id="chatClose" class="chat-close">×</button>
+        <div id="chatGroupTitle" class="chat-group-badge" hidden>Групповой чат</div>
+        <button id="chatClose" class="chat-close" type="button" aria-label="Закрыть чат">×</button>
       </div>
+
+      <div class="chat-mode-tabs" role="tablist">
+        <button class="chat-mode-btn" id="modeSingle" type="button" role="tab">👤 Один на один</button>
+        <button class="chat-mode-btn" id="modeGroup" type="button" role="tab">👥 Групповой чат</button>
+      </div>
+
+      <div class="chat-group-panel" id="chatGroupPanel">
+        <div class="chat-group-hint">Выбери 2+ персонажа — они будут отвечать по очереди:</div>
+        <div class="chat-group-chips" id="chatGroupChips"></div>
+        <div class="chat-group-list" id="chatGroupList"></div>
+        <div class="chat-group-actions">
+          <button type="button" id="groupSelectAll">Выбрать всех</button>
+          <button type="button" id="groupClearAll">Сбросить</button>
+          <button type="button" class="primary" id="groupApply">Создать чат</button>
+        </div>
+      </div>
+
       <div class="chat-toolbar">
         <select id="chatPresetSelect" class="chat-preset-select"></select>
-        <button id="chatClear" class="chat-clear-btn">Очистить</button>
+        <button id="chatClear" class="chat-clear-btn" type="button">Очистить</button>
       </div>
       <div id="chatMessages" class="chat-messages"></div>
       <div class="chat-input-row">
         <input id="chatInput" class="chat-input" type="text" placeholder="Напиши сообщение..." autocomplete="off">
-        <button id="chatSend" class="chat-send">➤</button>
+        <button id="chatSend" class="chat-send" type="button" aria-label="Отправить">➤</button>
       </div>
       <div class="chat-status" id="chatStatus">Скриптовый режим</div>
     </div>
@@ -551,22 +280,20 @@ function buildChatWidget() {
   document.body.appendChild(widget);
 
   const select = document.getElementById('chatCharacterSelect');
-  const groups = {
-    main: document.createElement('optgroup'),
-    common: document.createElement('optgroup'),
-    event: document.createElement('optgroup')
-  };
-  groups.main.label = '⭐ Main Toons';
-  groups.common.label = '🎭 Common Toons';
-  groups.event.label = '🎉 Event Toons';
-
-  Object.entries(CHAT_CHARACTERS).forEach(([key, c]) => {
+  const groups = {};
+  Object.entries(CATEGORY_LABELS).forEach(([cat, label]) => {
+    const og = document.createElement('optgroup');
+    og.label = label;
+    groups[cat] = og;
+  });
+  Object.entries(CHARACTERS).forEach(([key, c]) => {
     const opt = document.createElement('option');
     opt.value = key;
     opt.textContent = `${c.emoji} ${c.name}`;
-    groups[c.category].appendChild(opt);
+    (groups[c.category] || groups.common).appendChild(opt);
   });
-  [groups.main, groups.common, groups.event].forEach(g => select.appendChild(g));
+  Object.values(groups).forEach(g => select.appendChild(g));
+  select.value = currentKey;
 
   const presetSelect = document.getElementById('chatPresetSelect');
   Object.entries(PERSONALITY_PRESETS).forEach(([key, p]) => {
@@ -577,9 +304,13 @@ function buildChatWidget() {
   });
   presetSelect.value = settings.preset;
 
+  if (settings.group.length >= 2) groupMembers = [...settings.group];
+  buildGroupPicker();
+
   document.getElementById('chatToggle').addEventListener('click', () => {
-    document.getElementById('chatPanel').classList.toggle('open');
-    if (document.getElementById('chatPanel').classList.contains('open')) {
+    const panel = document.getElementById('chatPanel');
+    panel.classList.toggle('open');
+    if (panel.classList.contains('open')) {
       document.getElementById('chatInput').focus();
       updateStatus();
     }
@@ -587,81 +318,269 @@ function buildChatWidget() {
   document.getElementById('chatClose').addEventListener('click', () => {
     document.getElementById('chatPanel').classList.remove('open');
   });
+
   select.addEventListener('change', (e) => {
     currentKey = e.target.value;
-    loadCharacterMessages();
+    if (settings.mode === 'single') loadConversation();
   });
+
   presetSelect.addEventListener('change', (e) => {
     settings.preset = e.target.value;
     saveSettings();
   });
+
+  document.getElementById('modeSingle').addEventListener('click', () => switchMode('single'));
+  document.getElementById('modeGroup').addEventListener('click', () => switchMode('group'));
+
   document.getElementById('chatClear').addEventListener('click', () => {
-    clearHistory(currentKey);
+    clearHistory(historyKey());
     messages = [];
     document.getElementById('chatMessages').innerHTML = '';
-    addMessage('bot', CHAT_CHARACTERS[currentKey].greeting);
-    saveHistory(currentKey, [{ role: 'assistant', content: CHAT_CHARACTERS[currentKey].greeting }]);
-    messages.push({ role: 'assistant', content: CHAT_CHARACTERS[currentKey].greeting });
+    startConversation();
   });
+
   document.getElementById('chatSend').addEventListener('click', sendMessage);
   document.getElementById('chatInput').addEventListener('keydown', (e) => {
     if (e.key === 'Enter') sendMessage();
   });
 
-  loadCharacterMessages();
+  if (settings.mode === 'group' && settings.group.length >= 2) {
+    groupMembers = [...settings.group];
+  } else if (settings.mode === 'group') {
+    settings.mode = 'single';
+  }
+  applyModeUI();
+  loadConversation();
   updateStatus();
 }
 
-function loadCharacterMessages() {
-  const box = document.getElementById('chatMessages');
-  box.innerHTML = '';
-  const stored = loadHistory(currentKey);
-  messages = stored.length ? [...stored] : [];
+function buildGroupPicker() {
+  const list = document.getElementById('chatGroupList');
+  if (!list) return;
+  list.innerHTML = Object.entries(CHARACTERS).map(([key, c]) => `
+    <label class="chat-pick" data-key="${key}">
+      <input type="checkbox" value="${key}" ${groupMembers.includes(key) ? 'checked' : ''}>
+      <span>${c.emoji} ${escapeHtml(c.name)}</span>
+    </label>
+  `).join('');
 
-  if (messages.length === 0) {
-    const greeting = CHAT_CHARACTERS[currentKey].greeting;
-    addMessage('bot', greeting);
-    messages.push({ role: 'assistant', content: greeting });
-    saveHistory(currentKey, messages);
+  list.addEventListener('change', (e) => {
+    const input = e.target.closest('input[type="checkbox"]');
+    if (!input) return;
+    const key = input.value;
+    if (input.checked) {
+      if (!groupMembers.includes(key)) groupMembers.push(key);
+    } else {
+      groupMembers = groupMembers.filter(k => k !== key);
+    }
+    input.closest('.chat-pick').classList.toggle('checked', input.checked);
+    renderGroupChips();
+  });
+
+  document.getElementById('groupSelectAll').addEventListener('click', () => {
+    groupMembers = [...CHAR_KEYS];
+    syncGroupCheckboxes();
+    renderGroupChips();
+  });
+  document.getElementById('groupClearAll').addEventListener('click', () => {
+    groupMembers = [];
+    syncGroupCheckboxes();
+    renderGroupChips();
+  });
+  document.getElementById('groupApply').addEventListener('click', () => {
+    if (groupMembers.length < 2) {
+      setStatus('⚠️ Выбери минимум 2 персонажа', '#f6b83c', true);
+      return;
+    }
+    settings.group = [...groupMembers];
+    settings.mode = 'group';
+    saveSettings();
+    applyModeUI();
+    loadConversation();
+    updateStatus();
+  });
+
+  renderGroupChips();
+}
+
+function syncGroupCheckboxes() {
+  document.querySelectorAll('#chatGroupList input[type="checkbox"]').forEach(cb => {
+    cb.checked = groupMembers.includes(cb.value);
+    cb.closest('.chat-pick').classList.toggle('checked', cb.checked);
+  });
+}
+
+function renderGroupChips() {
+  const chips = document.getElementById('chatGroupChips');
+  if (!chips) return;
+  chips.innerHTML = groupMembers.map(k => {
+    const c = CHARACTERS[k];
+    return `<span class="chat-chip">${c.emoji} ${escapeHtml(c.name)}<button type="button" data-remove="${k}" aria-label="Убрать ${escapeHtml(c.name)}">×</button></span>`;
+  }).join('') || '<span class="chat-chip" style="opacity:.6">Пока никого не выбрано</span>';
+
+  chips.querySelectorAll('[data-remove]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const k = btn.dataset.remove;
+      groupMembers = groupMembers.filter(x => x !== k);
+      syncGroupCheckboxes();
+      renderGroupChips();
+    });
+  });
+}
+
+function switchMode(mode) {
+  if (mode === 'group' && groupMembers.length < 2 && settings.group.length >= 2) {
+    groupMembers = [...settings.group];
+    syncGroupCheckboxes();
+    renderGroupChips();
+  }
+  if (mode === 'group' && groupMembers.length < 2) {
+    settings.mode = 'group';
+    applyModeUI();
+    setStatus('👥 Выбери минимум 2 персонажа и нажми «Создать чат»', '#f6b83c', true);
+    return;
+  }
+  settings.mode = mode;
+  if (mode === 'group') settings.group = [...groupMembers];
+  saveSettings();
+  applyModeUI();
+  loadConversation();
+  updateStatus();
+}
+
+function applyModeUI() {
+  const isGroup = settings.mode === 'group';
+  document.getElementById('modeSingle').classList.toggle('active', !isGroup);
+  document.getElementById('modeGroup').classList.toggle('active', isGroup);
+  document.getElementById('modeGroup').classList.toggle('danger', isGroup);
+  document.getElementById('chatGroupPanel').classList.toggle('open', isGroup);
+  document.getElementById('chatCharacterSelect').hidden = isGroup;
+  const title = document.getElementById('chatGroupTitle');
+  title.hidden = !isGroup;
+  title.textContent = isGroup
+    ? `👥 ${groupMembers.length} участник${groupMembers.length > 1 && groupMembers.length < 5 ? 'а' : 'ов'}`
+    : '';
+  document.getElementById('chatInput').placeholder = isGroup
+    ? 'Напиши всем сразу...'
+    : 'Напиши сообщение...';
+}
+
+function loadConversation() {
+  const box = document.getElementById('chatMessages');
+  if (!box) return;
+  box.innerHTML = '';
+  messages = [];
+  const key = historyKey();
+  const stored = loadHistory(key);
+
+  if (stored.length) {
+    messages = stored.map(m => ({ ...m }));
+    messages.forEach(m => renderStoredMessage(m));
+    scrollMessages();
+    return;
+  }
+  startConversation();
+}
+
+function startConversation() {
+  if (settings.mode === 'group' && groupMembers.length >= 2) {
+    const starters = shuffle([...groupMembers]).slice(0, Math.min(3, groupMembers.length));
+    starters.forEach((k, i) => {
+      const c = CHARACTERS[k];
+      setTimeout(() => {
+        const text = i === 0 ? c.greeting : pickLine(k, 'greeting') || c.greeting;
+        addMessage('bot', text, k);
+        messages.push({ role: 'assistant', content: text, character: k });
+        saveHistory(historyKey(), messages);
+      }, 220 * i);
+    });
+    return;
+  }
+  const c = CHARACTERS[currentKey];
+  if (!c) return;
+  addMessage('bot', c.greeting, currentKey);
+  messages.push({ role: 'assistant', content: c.greeting, character: currentKey });
+  saveHistory(historyKey(), messages);
+}
+
+function renderStoredMessage(m) {
+  if (m.role === 'assistant') {
+    addMessage('bot', m.content, m.character || (settings.mode === 'group' ? groupMembers[0] : currentKey), false);
   } else {
-    messages.forEach(m => addMessage(m.role === 'assistant' ? 'bot' : 'user', m.content));
+    addMessage('user', m.content, null, false);
   }
 }
 
 function updateStatus() {
   const el = document.getElementById('chatStatus');
   if (!el) return;
+  const mode = settings.mode === 'group'
+    ? `👥 Групповой чат · ${groupMembers.length}`
+    : '👤 Один на один';
   if (!AI_CONFIG.enabled) {
-    el.textContent = '📜 Скриптовый режим';
-    el.style.color = '#a7d7b8';
+    setStatus(`📜 Скриптовый режим · ${mode}`, '#a7d7b8');
   } else if (AI_CONFIG.useProxy && AI_CONFIG.proxyUrl.includes('ВАШ_СУБДОМЕН')) {
-    el.textContent = '⚠️ Прокси не настроен — скриптовый режим';
-    el.style.color = '#f6b83c';
+    setStatus(`⚠️ Прокси не настроен — скриптовый режим · ${mode}`, '#f6b83c');
   } else if (AI_CONFIG.useProxy) {
-    el.textContent = '🤖 ИИ через прокси';
-    el.style.color = '#5cc0eb';
+    setStatus(`🤖 ИИ через прокси · ${mode}`, '#5cc0eb');
   } else {
-    el.textContent = '🤖 ИИ (прямой ключ)';
-    el.style.color = '#ff6ec7';
+    setStatus(`🤖 ИИ (прямой ключ) · ${mode}`, '#ff6ec7');
   }
 }
 
-function addMessage(who, text) {
-  const box = document.getElementById('chatMessages');
-  const div = document.createElement('div');
-  div.className = `chat-msg chat-msg-${who}`;
-  const c = CHAT_CHARACTERS[currentKey];
-  if (who === 'bot') {
-    div.innerHTML = `<span class="chat-avatar">${c.emoji}</span><span class="chat-text">${escapeHtml(text)}</span>`;
-  } else {
-    div.innerHTML = `<span class="chat-text">${escapeHtml(text)}</span>`;
+function setStatus(text, color, temporary) {
+  const el = document.getElementById('chatStatus');
+  if (!el) return;
+  el.textContent = text;
+  el.style.color = color;
+  if (temporary) {
+    clearTimeout(setStatus._t);
+    setStatus._t = setTimeout(updateStatus, 2600);
   }
-  box.appendChild(div);
-  box.scrollTop = box.scrollHeight;
 }
 
 function escapeHtml(s) {
-  return String(s).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+  return String(s == null ? '' : s).replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+}
+
+function addMessage(who, text, charKey, animate = true) {
+  const box = document.getElementById('chatMessages');
+  if (!box) return;
+  const div = document.createElement('div');
+  const isGroup = settings.mode === 'group';
+  const c = CHARACTERS[charKey || currentKey] || { emoji: '💬', name: 'Неизвестный' };
+
+  if (who === 'bot') {
+    if (isGroup) {
+      const variants = ['', 'alt-a', 'alt-b', 'alt-c'];
+      const v = variants[hashName(c.name) % variants.length];
+      div.className = `chat-msg chat-msg-bot chat-msg-group ${v}`.trim();
+      div.innerHTML = `
+        <div class="chat-msg-head"><span class="chat-avatar">${c.emoji}</span><span>${escapeHtml(c.name)}</span></div>
+        <div class="chat-msg-body"><span class="chat-text">${escapeHtml(text)}</span></div>
+      `;
+    } else {
+      div.className = 'chat-msg chat-msg-bot';
+      div.innerHTML = `<span class="chat-avatar">${c.emoji}</span><span class="chat-text">${escapeHtml(text)}</span>`;
+    }
+  } else {
+    div.className = 'chat-msg chat-msg-user';
+    div.innerHTML = `<span class="chat-text">${escapeHtml(text)}</span>`;
+  }
+  if (!animate) div.style.animation = 'none';
+  box.appendChild(div);
+  scrollMessages();
+}
+
+function hashName(s) {
+  let h = 0;
+  for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) >>> 0;
+  return h;
+}
+
+function scrollMessages() {
+  const box = document.getElementById('chatMessages');
+  if (box) box.scrollTop = box.scrollHeight;
 }
 
 async function sendMessage() {
@@ -669,76 +588,160 @@ async function sendMessage() {
   const input = document.getElementById('chatInput');
   const text = input.value.trim();
   if (!text) return;
+
+  if (settings.mode === 'group' && groupMembers.length < 2) {
+    setStatus('⚠️ Выбери минимум 2 персонажа для группового чата', '#f6b83c', true);
+    return;
+  }
+
   input.value = '';
   addMessage('user', text);
   messages.push({ role: 'user', content: text });
+  saveHistory(historyKey(), messages);
 
   isSending = true;
-  addTypingIndicator();
-
-  let reply;
-  const canUseAI = AI_CONFIG.enabled &&
-    ((AI_CONFIG.useProxy && AI_CONFIG.proxyUrl && !AI_CONFIG.proxyUrl.includes('ВАШ_СУБДОМЕН')) ||
-     (!AI_CONFIG.useProxy && AI_CONFIG.apiKey && AI_CONFIG.apiKey.length > 10));
-
-  if (canUseAI) {
-    reply = await askAI(text);
-  } else {
-    await sleep(400 + Math.random() * 800);
-    reply = scriptedReply(text);
+  try {
+    if (settings.mode === 'group') {
+      await sendGroupReplies(text);
+    } else {
+      await sendSingleReply(text);
+    }
+  } finally {
+    isSending = false;
+    removeAllTyping();
   }
+}
 
-  removeTypingIndicator();
-  addMessage('bot', reply);
-  messages.push({ role: 'assistant', content: reply });
-  saveHistory(currentKey, messages);
-  isSending = false;
+async function sendSingleReply(text) {
+  addTypingIndicator(currentKey);
+  let reply;
+  if (canUseAI()) {
+    reply = await askAI(text, currentKey);
+  } else {
+    await sleep(420 + Math.random() * 700);
+    reply = scriptedReply(text, currentKey);
+  }
+  removeTypingIndicator(currentKey);
+  addMessage('bot', reply, currentKey);
+  messages.push({ role: 'assistant', content: reply, character: currentKey });
+  saveHistory(historyKey(), messages);
+}
+
+async function sendGroupReplies(text) {
+  const participants = [...groupMembers];
+  const shuffled = shuffle(participants);
+  const maxResponders = Math.min(3, participants.length);
+  const count = 2 + (participants.length > 3 && Math.random() < 0.45 ? 1 : 0);
+  const responders = shuffled.slice(0, Math.min(count, maxResponders));
+
+  let previousText = text;
+  let previousSpeaker = null;
+
+  for (let i = 0; i < responders.length; i++) {
+    const key = responders[i];
+    const reactingToBot = i > 0 && previousSpeaker && Math.random() < 0.55;
+
+    addTypingIndicator(key);
+    await sleep(500 + Math.random() * 900);
+    removeTypingIndicator(key);
+
+    let reply;
+    if (reactingToBot) {
+      reply = groupReaction(key, previousSpeaker, previousText);
+    } else if (i === 0 && canUseAI()) {
+      reply = await askAI(text, key);
+    } else {
+      reply = scriptedReply(text, key);
+    }
+
+    addMessage('bot', reply, key);
+    messages.push({ role: 'assistant', content: reply, character: key });
+    saveHistory(historyKey(), messages);
+
+    previousText = reply;
+    previousSpeaker = key;
+    lastGroupSpeaker = key;
+    lastGroupReply = reply;
+
+    // Иногда третий участник встревает с короткой репликой
+    if (i === 0 && participants.length > 2 && Math.random() < 0.3) {
+      const extraKey = shuffled.find(k => !responders.slice(0, i + 1).includes(k));
+      if (extraKey) {
+        addTypingIndicator(extraKey);
+        await sleep(350 + Math.random() * 600);
+        removeTypingIndicator(extraKey);
+        const extra = groupReaction(extraKey, key, reply);
+        addMessage('bot', extra, extraKey);
+        messages.push({ role: 'assistant', content: extra, character: extraKey });
+        saveHistory(historyKey(), messages);
+      }
+    }
+  }
+}
+
+function canUseAI() {
+  return AI_CONFIG.enabled &&
+    ((AI_CONFIG.useProxy && AI_CONFIG.proxyUrl && !AI_CONFIG.proxyUrl.includes('ВАШ_СУБДОМЕН')) ||
+      (!AI_CONFIG.useProxy && AI_CONFIG.apiKey && AI_CONFIG.apiKey.length > 10));
 }
 
 function sleep(ms) { return new Promise(r => setTimeout(r, ms)); }
 
-function scriptedReply(text) {
-  const c = CHAT_CHARACTERS[currentKey];
-  const lower = text.toLowerCase();
-  for (const [kw, arr] of Object.entries(c.keywords || {})) {
-    if (lower.includes(kw)) return arr[Math.floor(Math.random() * arr.length)];
+function shuffle(arr) {
+  const a = [...arr];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
   }
-  return c.fallback[Math.floor(Math.random() * c.fallback.length)];
+  return a;
 }
 
-function addTypingIndicator() {
+function addTypingIndicator(charKey) {
   const box = document.getElementById('chatMessages');
+  if (!box) return;
+  removeTypingIndicator(charKey);
+  const c = CHARACTERS[charKey] || { emoji: '💬', name: '...' };
   const div = document.createElement('div');
-  div.id = 'typingIndicator';
+  div.id = 'typing-' + charKey;
   div.className = 'chat-msg chat-msg-bot chat-typing';
-  div.innerHTML = '<span class="chat-text">печатает<span class="dots">...</span></span>';
+  if (settings.mode === 'group') {
+    div.innerHTML = `<span class="chat-avatar">${c.emoji}</span><span class="chat-text"><span class="typing-name">${escapeHtml(c.name)}</span>печатает<span class="dots">...</span></span>`;
+  } else {
+    div.innerHTML = '<span class="chat-text">печатает<span class="dots">...</span></span>';
+  }
   box.appendChild(div);
-  box.scrollTop = box.scrollHeight;
+  scrollMessages();
 }
-function removeTypingIndicator() {
-  const el = document.getElementById('typingIndicator');
+function removeTypingIndicator(charKey) {
+  const el = document.getElementById('typing-' + charKey);
   if (el) el.remove();
 }
+function removeAllTyping() {
+  document.querySelectorAll('.chat-typing').forEach(el => el.remove());
+}
 
-function getSystemPrompt() {
-  const c = CHAT_CHARACTERS[currentKey];
+function getSystemPrompt(key) {
+  const c = CHARACTERS[key || currentKey];
   const preset = PERSONALITY_PRESETS[settings.preset] || PERSONALITY_PRESETS.canon;
+  const inGroup = settings.mode === 'group';
   return `Ты — ${c.name} из игры "Dandy's World" (Мир Денди, Roblox).
 
 Характер: ${c.personality}
 
 ${preset.instruction}
 
+${inGroup ? 'Ты сейчас в групповом чате с другими тунами и человеком. Реагируй на реплики живо, можешь обращаться к другим по именам, но не говори за них.' : ''}
+
 Правила ответа:
 - Отвечай ТОЛЬКО на русском
 - Оставайся в роли всегда, никогда не упоминай, что ты ИИ
-- Отвечай 2-4 предложениями, коротко и живо
+- Отвечай 1-3 предложениями, коротко и живо
 - Будь игривым, соответствуй энергии персонажа
 - Можешь использовать эмодзи`;
 }
 
-async function askAI(userText) {
-  const sysPrompt = getSystemPrompt();
+async function askAI(userText, key) {
+  const sysPrompt = getSystemPrompt(key);
   const history = messages.slice(-10).map(m => ({
     role: m.role === 'assistant' ? 'assistant' : 'user',
     content: m.content
@@ -766,24 +769,24 @@ async function askAI(userText) {
       url = 'https://api.openai.com/v1/chat/completions';
       headers = { 'Content-Type': 'application/json', 'Authorization': `Bearer ${AI_CONFIG.apiKey}` };
     } else {
-      return scriptedReply(userText);
+      return scriptedReply(userText, key);
     }
 
     const res = await fetch(url, { method: 'POST', headers, body: JSON.stringify(body) });
     if (!res.ok) {
       const errText = await res.text();
       console.error('API error:', res.status, errText);
-      return scriptedReply(userText) + ` (ИИ недоступен: ${res.status}. Отвечаю скриптом.)`;
+      return scriptedReply(userText, key) + ` (ИИ недоступен: ${res.status}. Отвечаю скриптом.)`;
     }
     const data = await res.json();
     if (data.error) {
       console.error('API error body:', data.error);
-      return scriptedReply(userText) + ' (ошибка ИИ, отвечаю скриптом)';
+      return scriptedReply(userText, key) + ' (ошибка ИИ, отвечаю скриптом)';
     }
-    return data.choices?.[0]?.message?.content?.trim() || scriptedReply(userText);
+    return data.choices?.[0]?.message?.content?.trim() || scriptedReply(userText, key);
   } catch (err) {
     console.error('AI request failed:', err);
-    return scriptedReply(userText) + ' (сеть недоступна, отвечаю скриптом)';
+    return scriptedReply(userText, key) + ' (сеть недоступна, отвечаю скриптом)';
   }
 }
 
