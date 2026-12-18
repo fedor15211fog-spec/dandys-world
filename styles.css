@@ -1550,131 +1550,6 @@ body.modal-open { overflow: hidden; }
 .rb-warning[hidden] { display: none; }
 .rb-warning .rb-text { color: #6b2433; font-weight: 500; }
 
-/* Шкала исследования с колбой */
-.rb-research {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  margin-top: 18px;
-  padding: 14px;
-  background: rgba(28, 20, 36, 0.05);
-  border: 2.5px solid rgba(28, 20, 36, 0.65);
-  border-radius: 16px;
-}
-
-.rb-flask {
-  position: relative;
-  width: 54px;
-  height: 76px;
-  flex-shrink: 0;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  filter: drop-shadow(0 3px 0 rgba(28, 20, 36, 0.3));
-}
-.rb-flask-neck {
-  width: 18px;
-  height: 14px;
-  background: #e8f6ff;
-  border: 3px solid var(--ink);
-  border-bottom: none;
-  border-radius: 5px 5px 0 0;
-}
-.rb-flask-body {
-  position: relative;
-  width: 54px;
-  height: 62px;
-  margin-top: -3px;
-  border: 3px solid var(--ink);
-  border-radius: 10px 10px 20px 20px;
-  background: #eef7fb;
-  overflow: hidden;
-}
-.rb-flask-liquid {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 0%;
-  background: linear-gradient(180deg, #9df5c8 0%, #2fd19a 45%, #128a63 100%);
-  box-shadow: inset 0 4px 0 rgba(255, 255, 255, 0.35);
-  transition: height 0.85s cubic-bezier(0.22, 1, 0.36, 1);
-}
-.rb-flask-liquid::before {
-  content: '';
-  position: absolute;
-  top: -4px;
-  left: -20%;
-  width: 140%;
-  height: 8px;
-  background: rgba(255, 255, 255, 0.45);
-  border-radius: 50%;
-  animation: flask-wave 2.4s ease-in-out infinite;
-}
-@keyframes flask-wave {
-  0%, 100% { transform: translateX(-6%) rotate(-2deg); }
-  50% { transform: translateX(6%) rotate(2deg); }
-}
-.rb-flask-bubbles { position: absolute; inset: 0; pointer-events: none; }
-.rb-flask-bubbles i {
-  position: absolute;
-  bottom: 8px;
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.65);
-  animation: bubble-rise 2.6s linear infinite;
-}
-.rb-flask-bubbles i:nth-child(1) { left: 12px; animation-delay: 0s; }
-.rb-flask-bubbles i:nth-child(2) { left: 28px; width: 4px; height: 4px; animation-delay: 0.8s; }
-.rb-flask-bubbles i:nth-child(3) { left: 38px; width: 5px; height: 5px; animation-delay: 1.5s; }
-@keyframes bubble-rise {
-  0% { transform: translateY(0) scale(0.8); opacity: 0; }
-  20% { opacity: 0.9; }
-  100% { transform: translateY(-52px) scale(1.1); opacity: 0; }
-}
-
-.rb-research-info { flex: 1; min-width: 0; }
-.rb-research-info .rb-heading { margin-bottom: 6px; }
-
-.rb-research-bar {
-  position: relative;
-  height: 22px;
-  background: #e6d8c4;
-  border: 2.5px solid var(--ink);
-  border-radius: 999px;
-  overflow: hidden;
-  box-shadow: inset 0 2px 0 rgba(28, 20, 36, 0.15);
-}
-.rb-research-fill {
-  position: absolute;
-  left: 0;
-  top: 0;
-  bottom: 0;
-  width: 0%;
-  background: repeating-linear-gradient(45deg, #2fd19a 0 10px, #7ae582 10px 20px);
-  border-right: 2px solid var(--ink);
-  transition: width 0.85s cubic-bezier(0.22, 1, 0.36, 1);
-}
-.rb-research-pct {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-family: 'Press Start 2P', monospace;
-  font-size: 8px;
-  color: var(--ink);
-  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.75);
-  z-index: 2;
-}
-.rb-research-note {
-  margin-top: 6px;
-  font-size: 0.76rem;
-  font-weight: 600;
-  color: #1d7a5d;
-}
-
 /* Правая страница: кадр наблюдения */
 .rb-art-frame {
   background: #140b22;
@@ -1753,6 +1628,11 @@ body.modal-open { overflow: hidden; }
   filter: drop-shadow(0 0 16px rgba(255, 255, 255, 0.35));
 }
 .rb-fallback[hidden] { display: none; }
+.rb-fallback.is-loading { animation: fallback-pulse 1.1s ease-in-out infinite; }
+@keyframes fallback-pulse {
+  0%, 100% { opacity: 0.55; transform: scale(0.96); }
+  50% { opacity: 1; transform: scale(1.03); }
+}
 
 .rb-scanlines {
   position: absolute;
@@ -1865,8 +1745,6 @@ body.modal-open { overflow: hidden; }
 }
 @media (max-width: 480px) {
   .rb-trinket { flex-direction: column; }
-  .rb-research { flex-direction: column; align-items: stretch; }
-  .rb-flask { margin: 0 auto; }
 }
 
 /* ====== ЧАТ: РЕЖИМЫ И ГРУППОВОЙ ЧАТ ====== */

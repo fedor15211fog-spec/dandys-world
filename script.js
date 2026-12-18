@@ -153,7 +153,7 @@ function ensureResearchModal() {
 
       <section class="rb-page rb-page-left">
         <div class="rb-topline">
-          <span class="rb-kicker">GARDENVIEW RESEARCH ARCHIVE</span>
+          <span class="rb-kicker">GARDENVIEW ARCHIVE</span>
           <span class="rb-file" id="rbFile"></span>
         </div>
         <span class="rb-badge" id="rbBadge"></span>
@@ -168,24 +168,6 @@ function ensureResearchModal() {
         <div class="rb-warning" id="rbWarning" hidden>
           <h3 class="rb-heading rb-heading-danger"><span class="rb-heading-icon">⚠</span> WARNING · Предупреждение</h3>
           <p class="rb-text" id="rbWarningText"></p>
-        </div>
-
-        <div class="rb-research">
-          <div class="rb-flask" aria-hidden="true">
-            <div class="rb-flask-neck"></div>
-            <div class="rb-flask-body">
-              <div class="rb-flask-liquid" id="rbFlaskLiquid"></div>
-              <div class="rb-flask-bubbles"><i></i><i></i><i></i></div>
-            </div>
-          </div>
-          <div class="rb-research-info">
-            <div class="rb-heading"><span class="rb-heading-icon">🧪</span> RESEARCH · Исследование</div>
-            <div class="rb-research-bar">
-              <div class="rb-research-fill" id="rbResearchFill"></div>
-              <span class="rb-research-pct" id="rbResearchPct">0%</span>
-            </div>
-            <div class="rb-research-note" id="rbResearchNote">Досье изучено полностью</div>
-          </div>
         </div>
       </section>
 
@@ -213,7 +195,7 @@ function ensureResearchModal() {
         <div class="rb-trinket">
           <div class="rb-trinket-icon" id="rbTrinketIcon">📼</div>
           <div class="rb-trinket-body">
-            <div class="rb-trinket-label">TRINKET · Тринкет за 100% исследования</div>
+            <div class="rb-trinket-label">TRINKET · Тринкет</div>
             <div class="rb-trinket-name" id="rbTrinketName"></div>
             <p class="rb-text" id="rbTrinketDesc"></p>
           </div>
@@ -244,7 +226,6 @@ function openResearchModal(kind, index) {
   const mins = String(10 + (hash % 40)).padStart(2, '0');
   const secs = String(hash % 60).padStart(2, '0');
   const hour = String(20 + (hash % 4)).padStart(2, '0');
-  const pct = typeof item.research === 'number' ? item.research : 100;
 
   overlay.dataset.kind = kind;
   overlay.querySelector('.rb-file').textContent = `${isTwisted ? 'T' : 'A'}-${num} // ${item.rarity || ''}`;
@@ -275,11 +256,24 @@ function openResearchModal(kind, index) {
   const art = document.getElementById('rbArt');
   const fallback = document.getElementById('rbFallback');
   art.alt = item.name + (isTwisted ? ' — кадр наблюдения' : ' — архивный рендер');
-  art.style.display = '';
-  fallback.hidden = true;
-  art.onerror = () => { art.style.display = 'none'; fallback.hidden = false; fallback.textContent = item.emoji || '❓'; };
+  // Сбрасываем прошлый кадр, чтобы при загрузке нового не мелькал арт другого персонажа
+  art.onload = () => {
+    art.style.display = '';
+    fallback.hidden = true;
+    fallback.classList.remove('is-loading');
+  };
+  art.onerror = () => {
+    art.style.display = 'none';
+    fallback.hidden = false;
+    fallback.classList.remove('is-loading');
+    fallback.textContent = item.emoji || '❓';
+  };
+  art.removeAttribute('src');
+  art.style.display = 'none';
+  fallback.hidden = false;
+  fallback.textContent = item.emoji || '❓';
+  fallback.classList.add('is-loading');
   art.src = imageFor(item);
-  document.getElementById('rbFallback').textContent = item.emoji || '❓';
   document.getElementById('rbCam').textContent = `${cam} // ${String(hour)}:${mins}:${secs}`;
   document.getElementById('rbStamp').textContent = isTwisted ? 'SUBJECT UNSTABLE' : 'ARCHIVE FILE';
   document.getElementById('rbTime').textContent = isTwisted ? `ЗАПИСЬ ${num} · ГАРДЕНВЬЮ` : `КАДР ${num} · ГАРДЕНВЬЮ`;
@@ -287,40 +281,13 @@ function openResearchModal(kind, index) {
   // Trinket
   const trinket = item.trinket || {};
   document.getElementById('rbTrinketIcon').textContent = trinket.emoji || '🎁';
-  document.getElementById('rbTrinketName').textContent = trinket.name || 'Тринкет исследователя';
+  document.getElementById('rbTrinketName').textContent = trinket.name || 'Тринкет';
   document.getElementById('rbTrinketDesc').textContent = trinket.desc || '';
-
-  // Research flask
-  const fill = document.getElementById('rbResearchFill');
-  const liquid = document.getElementById('rbFlaskLiquid');
-  const pctEl = document.getElementById('rbResearchPct');
-  fill.style.width = '0%';
-  pctEl.textContent = '0%';
-  liquid.style.height = '0%';
-  requestAnimationFrame(() => {
-    fill.style.width = pct + '%';
-    liquid.style.height = Math.max(12, pct) + '%';
-    animateCounter(pctEl, 0, pct, 700);
-  });
-  document.getElementById('rbResearchNote').textContent = pct >= 100
-    ? 'Досье изучено полностью — тринкет получен'
-    : 'Досье изучено не полностью';
 
   lastFocusedEl = document.activeElement;
   document.body.classList.add('modal-open');
   overlay.classList.add('open');
   document.getElementById('researchBook').focus({ preventScroll: true });
-}
-
-function animateCounter(el, from, to, duration) {
-  const start = performance.now();
-  function tick(now) {
-    const p = Math.min(1, (now - start) / duration);
-    const ease = 1 - Math.pow(1 - p, 3);
-    el.textContent = Math.round(from + (to - from) * ease) + '%';
-    if (p < 1) requestAnimationFrame(tick);
-  }
-  requestAnimationFrame(tick);
 }
 
 function closeResearchModal() {
