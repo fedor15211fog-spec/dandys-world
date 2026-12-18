@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Лор — Dandy's World</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <canvas id="particles"></canvas>
+  <div class="ichor-bar">
+    <span class="drip d1"></span><span class="drip d2"></span><span class="drip d3"></span>
+    <span class="drip d4"></span><span class="drip d5"></span><span class="drip d6"></span>
+  </div>
+  <div class="ichor-stain" aria-hidden="true">
+    <svg viewBox="0 0 120 140" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <radialGradient id="ichorG" cx="40%" cy="35%" r="70%">
+          <stop offset="0%" stop-color="#3a1458"/>
+          <stop offset="55%" stop-color="#14061f"/>
+          <stop offset="100%" stop-color="#050208"/>
+        </radialGradient>
+      </defs>
+      <path d="M60 18 C78 10 98 18 104 38 C112 58 100 70 108 88 C114 104 100 122 82 126 C66 132 52 124 40 128 C24 132 10 118 12 98 C14 82 24 74 18 58 C10 38 28 16 48 18 Z" fill="url(#ichorG)" opacity="0.96"/>
+      <path d="M52 30 C68 24 84 34 86 52 C88 68 78 76 80 92 C82 106 70 114 58 112 C44 110 36 98 38 84 C40 70 46 62 44 48 C42 36 44 32 52 30 Z" fill="#0a0412" opacity="0.85"/>
+      <ellipse cx="60" cy="78" rx="14" ry="12" fill="#2b1142" opacity="0.95"/>
+      <circle cx="46" cy="60" r="6" fill="#2b1142" opacity="0.95"/>
+      <circle cx="60" cy="54" r="6" fill="#2b1142" opacity="0.95"/>
+      <circle cx="74" cy="60" r="6" fill="#2b1142" opacity="0.95"/>
+      <circle cx="82" cy="72" r="5" fill="#2b1142" opacity="0.9"/>
+      <path d="M34 118 C34 126 30 132 30 138 C30 142 34 144 36 142 C38 138 38 130 38 122 Z" fill="#12061f" opacity="0.9"/>
+      <path d="M78 122 C78 130 76 138 76 144 C76 148 80 150 82 146 C84 140 84 132 84 124 Z" fill="#12061f" opacity="0.85"/>
+    </svg>
+  </div>
+  <div class="page-content">
+    <nav class="navbar">
+      <a href="index.html" class="nav-link">Главная</a>
+      <a href="lore.html" class="nav-link active">Лор</a>
+      <a href="characters.html" class="nav-link">Персонажи</a>
+      <a href="twisteds.html" class="nav-link">Твистеды</a>
+      <a href="handlers.html" class="nav-link">Хендлеры и создатели</a>
+      <a href="timeline.html" class="nav-link">Хронология</a>
+      <a href="incident.html" class="nav-link">Инцидент</a>
+    </nav>
+
+    <h1 class="font-pixel" style="font-size:clamp(20px,4vw,36px); color:#fffdf7; text-align:center; margin:40px 0; -webkit-text-stroke:1.5px #1c1424; text-shadow:0 4px 0 #1c1424;">
+      ЛОР ВСЕЛЕННОЙ DANDY'S WORLD
+    </h1>
+
+    <div class="card">
+      <h3>1984 год. Основание проекта</h3>
+      <p>Артур Уолтон и Делайла Кин основали комплекс Gardenview в тот год, когда искали способ помочь людям, потерявшим близких. В ходе исследований они наткнулись на неизвестное вещество, которое назвали <strong>ихором (Ichor)</strong>. Оно оказалось способно поддерживать жизнь и даже создавать её — но цена этого открытия оказалась куда выше, чем кто-либо мог предположить.</p>
+    </div>
+
+    <div class="card">
+      <h3>Ихор: дар или проклятие</h3>
+      <p>Ихор — чёрная тягучая субстанция, найденная глубоко под комплексом. Из неё создавали тунов: ярких существ, которые должны были дарить радость и лечить души. Но у ихора есть обратная сторона: он нестабилен, непредсказуем и способен искажать всё, к чему прикасается. Чем больше тунов появлялось в Гарденвью, тем сильнее становилось его влияние.</p>
+    </div>
+
+    <div class="card">
+      <h3>Туны, которые ожили</h3>
+      <p>Gardenview задумывался как место, где живут персонажи из игрушек и мультфильмов. Туны создавались для общения с детьми, для терапии и для радости. Но со временем они стали чем-то большим, чем просто куклы: у них появились характеры, страхи и мечты. А вместе с ними — и вопросы о том, что с ними будет, когда проект закроют.</p>
+    </div>
+
+    <div class="card">
+      <h3>Twisted и их природа</h3>
+      <p>Twisted — это туны, которых исказил ихор. Их тела вытянулись, лица потеряли прежние черты, а движения стали резкими и пугающими. Они больше не узнают друзей и нападают на всё, что движется. Но в их поведении всё ещё читаются обрывки прошлой личности: любимые места, привычки и даже старая привязанность к тем, кого они когда-то защищали.</p>
+    </div>
+
+    <div class="card">
+      <h3>Инцидент и его последствия</h3>
+      <p><strong>29 июня 2002 года</strong> произошёл Malfunction Incident. Системы комплекса дали сбой, а ихор вышел из-под контроля. За несколько часов большая часть тунов превратилась в Twisted, а коридоры Gardenview погрузились во тьму. Комплекс закрыли, но туны остались внутри. С тех пор они живут между воспоминаниями о прошлом и попытками выжить в настоящем.</p>
+    </div>
+
+    <div style="display:flex; flex-wrap:wrap; gap:16px; justify-content:center; margin:40px 0;">
+      <a href="handlers.html" class="btn">Хендлеры и создатели центра</a>
+      <a href="incident.html" class="btn btn-outline">Кто такие Twisted?</a>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+  <script src="chat.js"></script>
+</body>
+</html>

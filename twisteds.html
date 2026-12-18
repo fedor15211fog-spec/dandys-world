@@ -1,0 +1,182 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Твистеды — Dandy's World</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <canvas id="particles"></canvas>
+  <div class="ichor-bar">
+    <span class="drip d1"></span><span class="drip d2"></span><span class="drip d3"></span>
+    <span class="drip d4"></span><span class="drip d5"></span><span class="drip d6"></span>
+  </div>
+  <div class="ichor-stain" aria-hidden="true">
+    <svg viewBox="0 0 120 140" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <radialGradient id="ichorG" cx="40%" cy="35%" r="70%">
+          <stop offset="0%" stop-color="#3a1458"/>
+          <stop offset="55%" stop-color="#14061f"/>
+          <stop offset="100%" stop-color="#050208"/>
+        </radialGradient>
+      </defs>
+      <path d="M60 18 C78 10 98 18 104 38 C112 58 100 70 108 88 C114 104 100 122 82 126 C66 132 52 124 40 128 C24 132 10 118 12 98 C14 82 24 74 18 58 C10 38 28 16 48 18 Z" fill="url(#ichorG)" opacity="0.96"/>
+      <path d="M52 30 C68 24 84 34 86 52 C88 68 78 76 80 92 C82 106 70 114 58 112 C44 110 36 98 38 84 C40 70 46 62 44 48 C42 36 44 32 52 30 Z" fill="#0a0412" opacity="0.85"/>
+      <ellipse cx="60" cy="78" rx="14" ry="12" fill="#2b1142" opacity="0.95"/>
+      <circle cx="46" cy="60" r="6" fill="#2b1142" opacity="0.95"/>
+      <circle cx="60" cy="54" r="6" fill="#2b1142" opacity="0.95"/>
+      <circle cx="74" cy="60" r="6" fill="#2b1142" opacity="0.95"/>
+      <circle cx="82" cy="72" r="5" fill="#2b1142" opacity="0.9"/>
+      <path d="M34 118 C34 126 30 132 30 138 C30 142 34 144 36 142 C38 138 38 130 38 122 Z" fill="#12061f" opacity="0.9"/>
+      <path d="M78 122 C78 130 76 138 76 144 C76 148 80 150 82 146 C84 140 84 132 84 124 Z" fill="#12061f" opacity="0.85"/>
+    </svg>
+  </div>
+  <div class="page-content">
+    <nav class="navbar">
+      <a href="index.html" class="nav-link">Главная</a>
+      <a href="lore.html" class="nav-link">Лор</a>
+      <a href="characters.html" class="nav-link">Персонажи</a>
+      <a href="twisteds.html" class="nav-link active">Твистеды</a>
+      <a href="handlers.html" class="nav-link">Хендлеры и создатели</a>
+      <a href="timeline.html" class="nav-link">Хронология</a>
+      <a href="incident.html" class="nav-link">Инцидент</a>
+    </nav>
+
+    <section class="book-intro card" style="margin-top:24px;">
+      <p class="book-kicker">GARDENVIEW RESEARCH ARCHIVE // CONFIDENTIAL</p>
+      <h1 class="font-pixel" style="font-size:clamp(20px,4vw,36px); color:#c93b5b; margin:10px 0 12px;">КНИГА TWISTED</h1>
+      <p style="font-size:1.05rem; line-height:1.75; color:#5a4a66;">
+        Это внутренняя книга наблюдений Gardenview. В ней собраны записи о тунах, которых исказил ихор. 
+        Каждый разворот — как страница из игрового архива: кто это был, что с ним стало и насколько опасно встречаться с ним в тёмных коридорах.
+      </p>
+    </section>
+
+    <div class="book-shell">
+      <div class="book-toolbar">
+        <button class="btn btn-outline" id="prevPageBtn" type="button">◀ Предыдущая</button>
+        <div class="book-counter" id="bookCounter">Страница 1 / 1</div>
+        <button class="btn" id="nextPageBtn" type="button">Следующая ▶</button>
+      </div>
+
+      <div class="book-spread">
+        <div class="book-spine" aria-hidden="true"></div>
+        <div class="twisted-book book-view" id="twistedBook" aria-live="polite"></div>
+      </div>
+
+      <div class="book-dots" id="bookDots"></div>
+    </div>
+
+    <div style="text-align:center; margin:40px 0;">
+      <a href="incident.html" class="btn btn-outline">Что такое ихор?</a>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+  <script src="chat.js"></script>
+  <script>
+const twisteds = [
+      { name: "Twisted Boxten", rarity: "Common", speed: "Средняя", mechanic: "Патрулирование", danger: "Средняя. Осторожен в коридорах.", desc: "Прячется в тёмных углах и неожиданно выскакивает на свет. Двигается медленно, но стоит ему заметить жертву, как он бросается в погоню, не давая передышки.", emoji: "📦" },
+      { name: "Twisted Brusha", rarity: "Common", speed: "Средняя", mechanic: "Разбрызгивание", danger: "Рассеивает ихор вокруг себя.", desc: "Оставляет за собой тёмные пятна на полу и стенах. Неровные движения сбивают с толку, а при приближении разбрызгивает ихор, заставляя держаться подальше.", emoji: "🖌️" },
+      { name: "Twisted Cosmo", rarity: "Common", speed: "Средняя", mechanic: "Засада", danger: "Резко ускоряется вблизи цели.", desc: "Прячется по углам и терпеливо ждёт. Пока его не замечают, он почти неподвижен, но стоит подойти ближе — срывается с места и бросается наперерез.", emoji: "🍪" },
+      { name: "Twisted Looey", rarity: "Common", speed: "Средняя/Быстрая", mechanic: "Рывок", danger: "Внезапно меняет направление.", desc: "Двигается зигзагами и резко меняет направление. Его сложно предугадать, а попытка обойти его сбоку часто заканчивается столкновением.", emoji: "🎈" },
+      { name: "Twisted Poppy", rarity: "Common", speed: "Средняя", mechanic: "Патруль", danger: "Медленная, но настойчивая.", desc: "Медленно кружит по комнате, замечая всё вокруг. Упорно преследует жертву до тех пор, пока та не скроется из виду.", emoji: "🌸" },
+      { name: "Twisted Shrimpo", rarity: "Common", speed: "Медленная", mechanic: "Препятствие", danger: "Мелкий задира, но злой.", desc: "Злой и вечно недовольный. Он не так быстр, но упорно плетётся следом и норовит укусить того, кто подошёл слишком близко.", emoji: "🦐" },
+      { name: "Twisted Tisha", rarity: "Common", speed: "Средняя", mechanic: "Уборка", danger: "Опасен в тесных помещениях.", desc: "Всё время что-то вытирает и подметает, словно не замечая хаоса вокруг. В узком коридоре его не обойти, а его тряпка стала смертельным оружием.", emoji: "🧻" },
+      { name: "Twisted Yatta", rarity: "Common", speed: "Быстрая", mechanic: "Шумный рывок", danger: "Слышно издалека.", desc: "Громко кричит и хохочет, привлекая внимание. Бросается вперёд без раздумий, сметая всё на своём пути, но его легко заметить заранее.", emoji: "✨" },
+
+      { name: "Twisted Brightney", rarity: "Uncommon", speed: "Средняя", mechanic: "Слепящая вспышка", danger: "Ослепляет рядом с собой.", desc: "Время от времени ярко вспыхивает, и на миг всё вокруг тонет в белом свете. В эти секунды его не видно, зато он прекрасно видит жертву.", emoji: "💡" },
+      { name: "Twisted Connie", rarity: "Uncommon", speed: "Средняя", mechanic: "Запутывание", danger: "Опутывает нитями.", desc: "Тянет за собой тонкие нити и опутывает ими коридоры. Попав в такую ловушку, можно надолго лишиться свободы движений.", emoji: "🎀" },
+      { name: "Twisted Finn", rarity: "Uncommon", speed: "Средняя", mechanic: "Крюк/рывок", danger: "Цепляет и подтягивает.", desc: "Забрасывает крюк и подтягивает добычу к себе. Держится на расстоянии, но стоит ослабить внимание — и окажется вплотную.", emoji: "🎣" },
+      { name: "Twisted Razzle & Dazzle", rarity: "Uncommon", speed: "Средняя", mechanic: "Смена ролей", danger: "Нападают по очереди.", desc: "Две половины одного целого. Пока один отвлекает и кружит на месте, второй подкрадывается со спины и наносит удар.", emoji: "🎭" },
+      { name: "Twisted Rodger", rarity: "Uncommon", speed: "Средняя", mechanic: "Выслеживание/обнаружение", danger: "Находит по следам.", desc: "Идёт по следам и никогда не теряет добычу из виду. Если он устремился за кем-то, спрятаться от него почти невозможно.", emoji: "🔍" },
+      { name: "Twisted Teagan", rarity: "Uncommon", speed: "Средняя", mechanic: "Приманка", danger: "Манит к себе звуками.", desc: "Издаёт тихие уютные звуки, будто приглашает на чай. Подошедший слишком близко понимает, что попал в ловушку, когда уже поздно.", emoji: "☕" },
+
+      { name: "Twisted Blot", rarity: "Rare", speed: "Средняя", mechanic: "Слияние с тьмой/засада", danger: "Тает в темноте и появляется рядом.", desc: "Полностью растворяется в темноте и возникает из неё вновь. Его почти невозможно заметить, пока он сам не решит показаться.", emoji: "🖤" },
+      { name: "Twisted Gigi", rarity: "Rare", speed: "Средняя", mechanic: "Рывок/обман", danger: "Непредсказуема в атаке.", desc: "Бросает кости и атакует наугад. Иногда замирает на месте, а в следующий миг уже несётся на жертву.", emoji: "🎲" },
+      { name: "Twisted Glisten", rarity: "Rare", speed: "Средняя", mechanic: "Отражение атак", danger: "Отражает свет и удар.", desc: "Отливает холодным блеском и отражает свет. Его зеркальная поверхность сбивает с толку, а самого его не разглядеть в темноте.", emoji: "🪞" },
+      { name: "Twisted Goob", rarity: "Rare", speed: "Средняя", mechanic: "Захват", danger: "Хватает и не отпускает.", desc: "Тянется длинными руками через полкомнаты. Схватив добычу, он больше не отпускает её, пока кто-то не придёт на помощь.", emoji: "🧶" },
+      { name: "Twisted Scraps", rarity: "Rare", speed: "Средняя", mechanic: "Ловушка из обрывков", danger: "Оставляет ловушки на пути.", desc: "Разбрасывает вокруг обрывки ткани и нитки. Стоит наступить на один из них — и он тут же окажется рядом.", emoji: "🧸" },
+
+      { name: "Twisted Astro", rarity: "Main Character", speed: "Средняя", mechanic: "Гипноз/телепорт", danger: "Усыпляет. Появляется внезапно.", desc: "Тот, кто когда-то был звездочётом, теперь сам стал тьмой. Его взгляд усыпляет, а звёздный плащ скрывает его и делает почти невидимым в тени.", emoji: "🌙" },
+      { name: "Twisted Pebble", rarity: "Main Character", speed: "Очень быстрая", mechanic: "Скоростной таран", danger: "Сбивает с ног на полной скорости.", desc: "Самый быстрый из Twisted Гарденвью. Он проносится по коридорам как каменный снаряд и сбивает всё на своём пути.", emoji: "🪨" },
+      { name: "Twisted Shelly", rarity: "Main Character", speed: "Средняя", mechanic: "Панцирная защита", danger: "Неуязвима в панцире.", desc: "Прячется в панцире и выжидает удобный момент. Раковины вокруг неё служат и бронёй, и оружием.", emoji: "🐚" },
+      { name: "Twisted Sprout", rarity: "Main Character", speed: "Средняя", mechanic: "Лианы/захват", danger: "Хватает корнями.", desc: "Пустил корни по всему Гарденвью. Стоит наступить на его лозу — и она тут же обовьётся вокруг ног, не давая уйти.", emoji: "🌱" },
+      { name: "Twisted Vee", rarity: "Main Character", speed: "Средняя", mechanic: "Сигнал в эфире", danger: "Приманивает шумом и светом.", desc: "Её экран мерцает и транслирует помехи. Яркий свет и звук притягивают внимание, а всё, что попадёт в кадр, она больше не выпускает.", emoji: "📺" },
+
+      { name: "Twisted Bassie", rarity: "Event", speed: "Средняя", mechanic: "Гарпун и течение", danger: "Стягивает в воду.", desc: "Оставляет за собой лужи ихора и тащит добычу к себе. На скользком полу её очень трудно догнать.", emoji: "🐟" },
+      { name: "Twisted Bobette", rarity: "Event", speed: "Средняя", mechanic: "Ледяной захват", danger: "Замораживает при контакте.", desc: "Примораживает к полу ледяной коркой. Тот, кто замешкался рядом, рискует замёрзнуть на месте.", emoji: "❄️" },
+      { name: "Twisted Coal", rarity: "Event", speed: "Средняя", mechanic: "Тлеющая пыль", danger: "Тлеет, но обжигает.", desc: "Оставляет за собой тлеющие угли и дым. Кажется почти безобидным, пока не подойдёшь слишком близко.", emoji: "⚫" },
+      { name: "Twisted Cocoa", rarity: "Event", speed: "Средняя", mechanic: "Кипяток/клей", danger: "Оставляет липкие лужи.", desc: "Разливает вокруг горячий тягучий ихор. В него легко вляпаться, а выбраться из липкой лужи уже не так просто.", emoji: "🍫" },
+      { name: "Twisted Eggson", rarity: "Event", speed: "Медленная", mechanic: "Хрупкая скорлупа", danger: "Неожиданно взрывается.", desc: "Долго крадётся, прежде чем броситься. Если разбить его скорлупу, вокруг разлетится ихор.", emoji: "🥚" },
+      { name: "Twisted Flyte", rarity: "Event", speed: "Быстрая/Средняя", mechanic: "Парение над полом", danger: "Пикирует с высоты.", desc: "Парит под потолком и пикирует сверху. Его трудно заметить, пока он сам не спикирует прямо на голову.", emoji: "🪁" },
+      { name: "Twisted Ginger", rarity: "Event", speed: "Средняя", mechanic: "Взрывной характер", danger: "Вспыхивает при погоне.", desc: "Вспыхивает ярким пламенем, когда сердится. В погоне за жертвой разгоняется всё сильнее.", emoji: "🍬" },
+      { name: "Twisted Gourdy", rarity: "Event", speed: "Средняя", mechanic: "Тыквенная ловушка", danger: "Прячется среди улыбок.", desc: "Прикидывается безобидной тыквой, но стоит отвернуться — и она уже совсем рядом. Оставляет за собой липкие следы.", emoji: "🎃" },
+      { name: "Twisted Ribecca", rarity: "Event", speed: "Средняя", mechanic: "Отражение/головоломка", danger: "Путает следы.", desc: "Делится на несколько копий и путает дорогу. Никогда не угадаешь, какая из них настоящая.", emoji: "🧩" },
+      { name: "Twisted Rudie", rarity: "Event", speed: "Средняя", mechanic: "Засада", danger: "Быстро срывается с места.", desc: "Долго стоит неподвижно, будто и не живой. Но стоит потерять бдительность — и он уже мчится следом.", emoji: "🦌" },
+      { name: "Twisted Soulvester", rarity: "Event", speed: "Средняя", mechanic: "Вселение", danger: "Подкрадывается незаметно.", desc: "Появляется из ниоткуда и исчезает в тенях. Его трудно заметить, пока он не окажется прямо за спиной.", emoji: "👻" },
+      { name: "Twisted Eclipse", rarity: "Event", speed: "Средняя", mechanic: "Затмение света", danger: "Гасит свет вокруг.", desc: "Вокруг него меркнет свет, и всё погружается во тьму. В этой темноте видно только его силуэт.", emoji: "🌑" },
+
+      { name: "Twisted Dandy", rarity: "Lethal", speed: "Очень быстрая", mechanic: "Искажение реальности", danger: "Смертельно опасен. Прячется за улыбкой.", desc: "Тот, кто был душой Гарденвью, теперь стал его проклятием. Он везде и нигде одновременно, а его улыбка — последнее, что видят храбрецы.", emoji: "🌈" },
+      { name: "Twisted Dyle", rarity: "Lethal", speed: "Средняя", mechanic: "Обман/торговля", danger: "Хитрый и жестокий.", desc: "Хозяин магазина, который превратился в охотника. Он не гонится за жертвой, а заманивает её обещаниями и сделками.", emoji: "🦎" },
+      { name: "Twisted Dessa", rarity: "Lethal", speed: "Средняя", mechanic: "Эксперименты с ихором", danger: "Опасный учёный.", desc: "Учёный, который ставит опыты на живых. В её руках любой тун — лишь материал для очередного эксперимента.", emoji: "🧪" },
+      { name: "Twisted Dioda", rarity: "Lethal", speed: "Быстрая", mechanic: "Электрический разряд", danger: "Бьёт током на расстоянии.", desc: "Механическое создание, вышедшее из-под контроля. Его разряды бьют на расстоянии, а искры выдают его присутствие.", emoji: "⚡" }
+    ];
+
+    let pageIndex = 0;
+    const perPage = 2;
+
+    function renderBook() {
+      const book = document.getElementById('twistedBook');
+      const dots = document.getElementById('bookDots');
+      const counter = document.getElementById('bookCounter');
+      const total = Math.ceil(twisteds.length / perPage);
+      const start = pageIndex * perPage;
+      const pageItems = twisteds.slice(start, start + perPage);
+
+      book.innerHTML = pageItems.map(function(t) {
+        return '<article class="book-page">' +
+          '<div class="book-page-left">' +
+            '<div class="book-emoji">' + t.emoji + '</div>' +
+            '<p class="book-stamp">TWISTED RECORD</p>' +
+            '<h3>' + t.name + '</h3>' +
+            '<span class="book-rarity book-rarity-' + t.rarity.toLowerCase().replace(/ /g, '-') + '">' + t.rarity + '</span>' +
+            '<div class="book-meta">' +
+              '<div><strong>Скорость:</strong> ' + t.speed + '</div>' +
+              '<div><strong>Механика:</strong> ' + t.mechanic + '</div>' +
+            '</div>' +
+          '</div>' +
+          '<div class="book-page-right">' +
+            '<p class="book-label">Досье</p>' +
+            '<p>' + t.desc + '</p>' +
+            '<div class="book-danger"><strong>Опасность:</strong> ' + t.danger + '</div>' +
+          '</div>' +
+        '</article>';
+      }).join('');
+
+      counter.textContent = 'Страница ' + (pageIndex + 1) + ' / ' + total;
+      dots.innerHTML = Array.from({length: total}, function(_, i) {
+        return '<button class="book-dot ' + (i === pageIndex ? 'active' : '') + '" data-page="' + i + '" aria-label="Страница ' + (i + 1) + '"></button>';
+      }).join('');
+
+      document.getElementById('prevPageBtn').disabled = pageIndex === 0;
+      document.getElementById('nextPageBtn').disabled = pageIndex >= total - 1;
+    }
+
+    document.addEventListener('click', function(e) {
+      if (e.target.id === 'prevPageBtn' && pageIndex > 0) { pageIndex--; renderBook(); window.scrollTo({top: 180, behavior:'smooth'}); }
+      if (e.target.id === 'nextPageBtn') {
+        var total = Math.ceil(twisteds.length / perPage);
+        if (pageIndex < total - 1) { pageIndex++; renderBook(); window.scrollTo({top: 180, behavior:'smooth'}); }
+      }
+      var dot = e.target.closest('.book-dot');
+      if (dot) { pageIndex = Number(dot.dataset.page); renderBook(); window.scrollTo({top: 180, behavior:'smooth'}); }
+    });
+
+    renderBook();
+  </script>
+</body>
+</html>
